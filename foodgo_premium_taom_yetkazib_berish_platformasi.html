@@ -1,0 +1,2672 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodGo — Mazali taomlar — to‘g‘ridan-to‘g‘ri eshigingizgacha</title>
+
+  <!-- Google Fonts: Fraunces (Display Serif) & Plus Jakarta Sans (UI Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#F05A28',
+              orangeHover: '#D94919',
+              cream: '#FFF8F0',
+              charcoal: '#242424',
+              green: '#477A55',
+              gray: '#F3F3F3',
+              darkBg: '#121212',
+              darkSurface: '#1B1B1D',
+              darkCard: '#222225'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Fraunces"', 'serif']
+          },
+          boxShadow: {
+            soft: '0 10px 35px -5px rgba(36, 36, 36, 0.06)',
+            card: '0 16px 40px -10px rgba(36, 36, 36, 0.08)',
+            glow: '0 12px 30px -6px rgba(240, 90, 40, 0.38)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Embedded Custom CSS -->
+  <style>
+    :root {
+      --primary: #F05A28;
+      --secondary: #FFF8F0;
+      --bg: #FFFFFF;
+      --text: #242424;
+      --accent: #477A55;
+      --neutral: #F3F3F3;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fraunces', serif;
+    }
+
+    /* Glassmorphic Header & Floating Cards */
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .dark .glass-nav {
+      background: rgba(18, 18, 18, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .dark .glass-card {
+      background: rgba(34, 34, 37, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Hide Scrollbar for Horizontal Filter Pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth Floating Micro-Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    .animate-float-delayed {
+      animation: floatSlow 5.2s ease-in-out 1.4s infinite;
+    }
+
+    /* Entrance & Scroll Reveal */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Cart Badge Pulse */
+    @keyframes badgePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.35); }
+      100% { transform: scale(1); }
+    }
+
+    .badge-pop {
+      animation: badgePop 0.32s ease;
+    }
+
+    /* Smooth Culinary Photo Zoom */
+    .img-zoom {
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .group:hover .img-zoom {
+      transform: scale(1.07);
+    }
+  </style>
+</head>
+<body class="bg-white text-[#242424] dark:bg-[#121212] dark:text-[#F5F5F7] transition-colors duration-300 antialiased selection:bg-[#F05A28] selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- A. YOPISHQOQ GLASSMORFIK NAVIGATSIYA PANELI                           -->
+  <!-- ===================================================================== -->
+  <header id="navbar" class="sticky top-0 z-40 glass-nav border-b border-black/5 dark:border-white/10 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+
+        <!-- FoodGo Logotipi va Maxsus Pazandalik Ikonkasi -->
+        <a href="#home" class="flex items-center gap-2.5 group shrink-0">
+          <div class="w-11 h-11 rounded-2xl bg-[#F05A28] flex items-center justify-center text-white shadow-glow group-hover:rotate-6 transition-transform duration-300">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3c.5 1.8 2 2.7 2 4.5a2 2 0 1 1-4 0c0-1.8 1.5-2.7 2-4.5Z" fill="currentColor" fill-opacity="0.25" />
+              <path d="M4 16a8 8 0 0 1 16 0H4Z" />
+              <path d="M2 19h20" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display text-2xl font-extrabold tracking-tight leading-none text-[#242424] dark:text-white">
+              Food<span class="text-[#F05A28]">Go</span>
+            </span>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-[#477A55] dark:text-emerald-400 mt-0.5">
+              Tezkor Yetkazish
+            </span>
+          </div>
+        </a>
+
+        <!-- Asosiy Menyular -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-[#242424]/85 dark:text-gray-300">
+          <a href="#home" class="hover:text-[#F05A28] transition-colors">Bosh sahifa</a>
+          <a href="#categories" class="hover:text-[#F05A28] transition-colors">Kategoriyalar</a>
+          <a href="#restaurants" class="hover:text-[#F05A28] transition-colors">Restoranlar</a>
+          <a href="#menu" class="hover:text-[#F05A28] transition-colors">Menyu</a>
+          <a href="#offers" class="hover:text-[#F05A28] transition-colors flex items-center gap-1.5">
+            Aksiyalar
+            <span class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-[#F05A28]/15 text-[#F05A28]">YANGI</span>
+          </a>
+          <a href="#about" class="hover:text-[#F05A28] transition-colors">Biz haqimizda</a>
+          <a href="#contact" class="hover:text-[#F05A28] transition-colors">Aloqa</a>
+        </nav>
+
+        <!-- O'ng Tomon Boshqaruv Tugmalari -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <!-- Tezkor Qidiruv Tugmasi -->
+          <button id="nav-search-btn" type="button" aria-label="Qidiruv panelini ochish"
+            class="w-10 h-10 rounded-full bg-[#F3F3F3] dark:bg-[#222225] hover:bg-[#F05A28] hover:text-white flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+            </svg>
+          </button>
+
+          <!-- Kunduzgi / Tungi Rejim Tugmasi -->
+          <button id="theme-toggle" type="button" aria-label="Tungi va kunduzgi rejimni almashtirish"
+            class="w-10 h-10 rounded-full bg-[#F3F3F3] dark:bg-[#222225] hover:bg-[#F05A28] hover:text-white flex items-center justify-center transition-colors">
+            <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+
+          <!-- Savat Tugmasi va Jonli Hisoblagich -->
+          <button id="cart-open-btn" type="button" aria-label="Savatni ochish"
+            class="relative h-10 px-3.5 rounded-full bg-[#FFF8F0] dark:bg-[#222225] border border-[#F05A28]/25 hover:bg-[#F05A28] hover:text-white text-[#242424] dark:text-white flex items-center gap-2 font-semibold text-sm transition-all">
+            <svg class="w-4 h-4 text-[#F05A28]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span class="hidden sm:inline">Savat</span>
+            <span id="cart-badge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-[#F05A28] text-white text-xs font-bold flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Shaxsiy Kabinet Tugmasi -->
+          <button id="profile-open-btn" type="button" aria-label="Shaxsiy kabinetni ochish"
+            class="h-10 px-3 rounded-full bg-[#242424] dark:bg-white text-white dark:text-[#242424] hover:bg-[#F05A28] dark:hover:bg-[#F05A28] dark:hover:text-white flex items-center gap-2 text-sm font-semibold transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="4" /><path d="M20 21a8 8 0 0 0-16 0" />
+            </svg>
+            <span id="nav-user-name" class="hidden md:inline max-w-[90px] truncate">Azizbek</span>
+          </button>
+
+          <!-- Mobil Menyu (Hamburger) -->
+          <button id="mobile-menu-btn" type="button" aria-label="Mobil menyuni ochish"
+            class="lg:hidden w-10 h-10 rounded-full bg-[#F3F3F3] dark:bg-[#222225] flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Ochiladigan Umumiy Qidiruv Paneli -->
+      <div id="global-search-bar" class="hidden pb-4">
+        <div class="relative flex items-center">
+          <svg class="w-5 h-5 text-gray-400 absolute left-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+          </svg>
+          <input id="global-search-input" type="text" placeholder="Osh, mol go'shtli burger, pitsa, sushi yoki restoran nomini yozing..."
+            class="w-full pl-12 pr-24 py-3 rounded-2xl bg-[#F3F3F3] dark:bg-[#222225] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#F05A28]" />
+          <button id="global-search-clear" type="button"
+            class="absolute right-3 px-3 py-1 text-xs font-semibold rounded-xl bg-white dark:bg-[#1B1B1D] shadow-xs hover:text-[#F05A28]">
+            Tozalash
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobil Navigatsiya Menyusi -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-black/5 dark:border-white/10 bg-white dark:bg-[#18181B] px-4 pt-3 pb-6 space-y-1.5">
+      <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-semibold hover:bg-[#FFF8F0] dark:hover:bg-[#222225] hover:text-[#F05A28]">Bosh sahifa</a>
+      <a href="#categories" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-semibold hover:bg-[#FFF8F0] dark:hover:bg-[#222225] hover:text-[#F05A28]">Kategoriyalar</a>
+      <a href="#restaurants" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-semibold hover:bg-[#FFF8F0] dark:hover:bg-[#222225] hover:text-[#F05A28]">Restoranlar</a>
+      <a href="#menu" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-semibold hover:bg-[#FFF8F0] dark:hover:bg-[#222225] hover:text-[#F05A28]">Menyu</a>
+      <a href="#offers" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-semibold hover:bg-[#FFF8F0] dark:hover:bg-[#222225] hover:text-[#F05A28]">Aksiyalar</a>
+      <a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-semibold hover:bg-[#FFF8F0] dark:hover:bg-[#222225] hover:text-[#F05A28]">Biz haqimizda</a>
+      <a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-semibold hover:bg-[#FFF8F0] dark:hover:bg-[#222225] hover:text-[#F05A28]">Aloqa</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- B. HERO BO'LIMI                                                      -->
+  <!-- ===================================================================== -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-br from-[#FFF8F0] via-white to-[#FFF8F0]/70 dark:from-[#161514] dark:via-[#121212] dark:to-[#1B1917] pt-10 pb-20 lg:pt-16 lg:pb-28">
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#F05A28]/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-[#477A55]/10 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- Chap Ustun: Sarlavha, Toshkent Tumani, Qidiruv va Tugmalar -->
+        <div class="lg:col-span-6 space-y-6 animate-fade-up">
+          <!-- Aksiya Nishoni -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white dark:bg-[#222225] shadow-soft border border-[#F05A28]/20">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#477A55] animate-ping"></span>
+            <span class="text-xs sm:text-sm font-bold text-[#242424] dark:text-gray-200">
+              Birinchi buyurtmada 20% chegirma • <span class="text-[#F05A28]">Kod: FOODGO20</span>
+            </span>
+          </div>
+
+          <!-- Asosiy Sarlavha -->
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.12] text-[#242424] dark:text-white">
+            Mazali taomlar — <span class="text-[#F05A28] italic">to‘g‘ridan-to‘g‘ri</span> eshigingizgacha.
+          </h1>
+          <p class="text-xs font-bold uppercase tracking-widest text-[#477A55] dark:text-emerald-400">
+            Delicious Food, Delivered to Your Door
+          </p>
+
+          <!-- Tavsif -->
+          <p class="text-base sm:text-lg text-[#242424]/75 dark:text-gray-300 max-w-xl leading-relaxed">
+            Eng sara restoranlarni kashf eting, issiq va lazzatli taomlarni tanlang hamda sevimli ovqatlaringizdan istalgan vaqtda, 30 daqiqa ichida bahramand bo‘ling.
+          </p>
+
+          <!-- Hudud Tanlash + Jonli Qidiruv Satri -->
+          <div class="bg-white dark:bg-[#1E1E21] p-2.5 rounded-3xl shadow-card border border-black/5 dark:border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <div class="flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-[#FFF8F0] dark:bg-[#28282C] sm:w-52 shrink-0">
+              <svg class="w-4 h-4 text-[#F05A28] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" />
+              </svg>
+              <select id="hero-location-select" aria-label="Toshkent tumanini tanlang"
+                class="bg-transparent text-xs sm:text-sm font-bold text-[#242424] dark:text-white w-full focus:outline-none cursor-pointer">
+                <option value="Chilonzor tumani">Chilonzor tumani</option>
+                <option value="Yunusobod tumani">Yunusobod tumani</option>
+                <option value="Mirzo Ulug'bek tumani">Mirzo Ulug'bek tumani</option>
+                <option value="Shayxontohur tumani">Shayxontohur tumani</option>
+                <option value="Yakkasaroy tumani">Yakkasaroy tumani</option>
+                <option value="Mirobod tumani">Mirobod tumani</option>
+              </select>
+            </div>
+
+            <div class="flex-1 flex items-center px-3 py-2">
+              <svg class="w-4 h-4 text-gray-400 mr-2.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+              </svg>
+              <input id="hero-search-input" type="text" placeholder="Bugun nima yegingiz kelyapti?"
+                class="w-full bg-transparent text-sm font-medium focus:outline-none placeholder:text-gray-400" />
+            </div>
+
+            <button id="hero-search-btn" type="button"
+              class="px-6 py-3 rounded-2xl bg-[#F05A28] hover:bg-[#D94919] text-white font-bold text-sm shadow-glow transition-all active:scale-95 shrink-0">
+              Izlash
+            </button>
+          </div>
+
+          <!-- Asosiy CTA Tugmalar -->
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <a href="#menu"
+              class="px-7 py-4 rounded-2xl bg-[#F05A28] hover:bg-[#D94919] text-white font-bold text-sm sm:text-base shadow-glow transition-all hover:-translate-y-0.5 flex items-center gap-2">
+              <span>Hoziroq buyurtma bering</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#restaurants"
+              class="px-7 py-4 rounded-2xl bg-white dark:bg-[#222225] hover:bg-[#FFF8F0] dark:hover:bg-[#2B2B2F] text-[#242424] dark:text-white border border-black/10 dark:border-white/10 font-bold text-sm sm:text-base transition-all hover:-translate-y-0.5">
+              Restoranlarni ko‘rish
+            </a>
+          </div>
+
+          <!-- Statistika Ko'rsatkichlari -->
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-black/5 dark:border-white/10 max-w-md">
+            <div>
+              <p class="font-display text-2xl font-extrabold text-[#242424] dark:text-white">4.9<span class="text-[#F05A28]">★</span></p>
+              <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">Mijozlar bahosi</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl font-extrabold text-[#242424] dark:text-white">28 <span class="text-sm font-sans font-bold text-[#477A55]">daq</span></p>
+              <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">O‘rtacha yetkazish</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl font-extrabold text-[#242424] dark:text-white">120+</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">Hamkor oshxona</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- O'ng Ustun: Yuqori Sifatli Taom Fotosurati + Suzuvchi Kartochkalar -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative mx-auto max-w-lg lg:max-w-none">
+            <div class="relative rounded-[2.25rem] overflow-hidden shadow-2xl border-4 border-white dark:border-[#242428] aspect-[4/3] bg-[#FFF8F0] dark:bg-[#1E1E21]">
+              <img
+                src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=85"
+                alt="Mazali dasturxon va saralangan taomlar"
+                class="foodgo-img w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
+              <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between text-white gap-3">
+                <div>
+                  <span class="px-2.5 py-1 rounded-full bg-[#477A55] text-[11px] font-bold uppercase tracking-wider">Bosh oshpaz tanlovi</span>
+                  <p class="font-display text-lg font-bold mt-1">Qirollik Gril va Taomlar To‘plami</p>
+                </div>
+                <span class="px-3.5 py-1.5 rounded-2xl bg-white/95 text-[#242424] font-extrabold text-sm shadow shrink-0">145 000 so'm</span>
+              </div>
+            </div>
+
+            <!-- Suzuvchi Karta 1 -->
+            <div class="hidden sm:flex items-center gap-3.5 p-4 rounded-2xl glass-card shadow-card border border-white/60 dark:border-white/10 absolute -top-6 -left-6 animate-float">
+              <div class="w-12 h-12 rounded-2xl bg-[#477A55]/15 text-[#477A55] flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-semibold text-gray-500 dark:text-gray-400">Tezkor Kuryer</p>
+                <p class="text-sm font-extrabold text-[#242424] dark:text-white">25 daqiqada issiq holda</p>
+              </div>
+            </div>
+
+            <!-- Suzuvchi Karta 2 -->
+            <div class="hidden sm:flex items-center gap-3 p-4 rounded-2xl glass-card shadow-card border border-white/60 dark:border-white/10 absolute -bottom-6 -right-4 animate-float-delayed">
+              <img
+                src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=300&q=80"
+                alt="Pitsa Margherita"
+                class="foodgo-img w-12 h-12 rounded-xl object-cover"
+              />
+              <div>
+                <div class="flex items-center gap-1 text-amber-500 text-xs font-bold">
+                  ★★★★★ <span class="text-[#242424] dark:text-white ml-1">4.9 (2.4k)</span>
+                </div>
+                <p class="text-xs font-bold text-[#242424] dark:text-gray-200 mt-0.5">100% Yangi Mahsulotlar</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- C. TAOM KATEGORIYALARI (9 TA KATEGORIYA)                             -->
+  <!-- ===================================================================== -->
+  <section id="categories" class="py-16 lg:py-24 bg-white dark:bg-[#121212] reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-[#F05A28]">Yo‘nalishlar</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mt-1 text-[#242424] dark:text-white">Taom Kategoriyalari</h2>
+        </div>
+        <p class="text-sm text-gray-500 dark:text-gray-400 max-w-md">
+          Istalgan kategoriyani bosing — menyudagi taomlar avtomatik tarzda shu yo‘nalish bo‘yicha saralanadi.
+        </p>
+      </div>
+
+      <div id="categories-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- D. SARALANGAN RESTORANLAR (8 TA RESTORAN)                             -->
+  <!-- ===================================================================== -->
+  <section id="restaurants" class="py-16 lg:py-24 bg-[#FFF8F0]/65 dark:bg-[#171719] reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-[#477A55] dark:text-emerald-400">Eng Sara Oshxonalar</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mt-1 text-[#242424] dark:text-white">Saralangan Restoranlar</h2>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div class="relative">
+            <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+            </svg>
+            <input id="restaurant-search" type="text" placeholder="Restoran yoki yo‘nalish izlash..."
+              class="pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-[#222225] border border-black/10 dark:border-white/10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#F05A28] w-full sm:w-64" />
+          </div>
+
+          <select id="restaurant-filter" aria-label="Restoranlarni filtrlash"
+            class="px-4 py-2.5 rounded-2xl bg-white dark:bg-[#222225] border border-black/10 dark:border-white/10 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#F05A28] cursor-pointer">
+            <option value="all">Barcha restoranlar</option>
+            <option value="open">Hozir ochiq</option>
+            <option value="free_delivery">Bepul yetkazish</option>
+            <option value="top_rated">Reyting 4.8+</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="restaurants-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- E. MASHHUR TAOMLAR MENYUSI (22 TA NOYOB TAOM)                        -->
+  <!-- ===================================================================== -->
+  <section id="menu" class="py-16 lg:py-24 bg-white dark:bg-[#121212] reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-[#F05A28]">Eng Ko‘p Buyurtma Qilinadigan</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mt-1 text-[#242424] dark:text-white">Mashhur Taomlar Menyusi</h2>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div class="relative">
+            <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+            </svg>
+            <input id="menu-search" type="text" placeholder="Taom nomini kiriting..."
+              class="pl-10 pr-4 py-2.5 rounded-2xl bg-[#F3F3F3] dark:bg-[#222225] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#F05A28] w-full sm:w-60" />
+          </div>
+
+          <select id="menu-sort" aria-label="Taomlarni saralash"
+            class="px-4 py-2.5 rounded-2xl bg-[#F3F3F3] dark:bg-[#222225] text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#F05A28] cursor-pointer">
+            <option value="popular">Saralash: Eng mashhur</option>
+            <option value="rating">Saralash: Eng yuqori reyting</option>
+            <option value="price-asc">Narx: arzonidan qimmatiga</option>
+            <option value="price-desc">Narx: qimmatidan arzoniga</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Kategoriya Filtrlari -->
+      <div id="menu-filter-pills" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-6"></div>
+
+      <!-- Natijalar Soni va Tozalash -->
+      <div class="flex items-center justify-between text-xs font-semibold text-gray-500 dark:text-gray-400 mb-6">
+        <span id="menu-result-count">22 ta mazali taom ko‘rsatilmoqda</span>
+        <button id="menu-reset-btn" type="button" class="hidden text-[#F05A28] hover:underline font-bold">Filterni tozalash</button>
+      </div>
+
+      <!-- Taomlar Kartochkalari -->
+      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- F. MAXSUS AKSIYALAR VA TAYMER                                         -->
+  <!-- ===================================================================== -->
+  <section id="offers" class="py-16 lg:py-24 bg-[#FFF8F0] dark:bg-[#171719] reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-[#F05A28]">Cheklangan Muddatli</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mt-1 text-[#242424] dark:text-white">Maxsus Aksiyalar va Setlar</h2>
+        </div>
+
+        <!-- Jonli Aksiya Taymeri -->
+        <div class="flex items-center gap-2.5 bg-white dark:bg-[#222225] px-4 py-3 rounded-2xl shadow-soft border border-[#F05A28]/20">
+          <span class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mr-1">Aksiya tugashiga:</span>
+          <div class="flex items-center gap-1.5 font-mono font-extrabold text-sm">
+            <span id="cd-hours" class="px-2.5 py-1 rounded-lg bg-[#242424] text-white">08</span>:
+            <span id="cd-mins" class="px-2.5 py-1 rounded-lg bg-[#242424] text-white">42</span>:
+            <span id="cd-secs" class="px-2.5 py-1 rounded-lg bg-[#F05A28] text-white">19</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+        <!-- Aksiya 1: Promokod -->
+        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#F05A28] to-[#C83E12] text-white p-8 flex flex-col justify-between shadow-glow">
+          <div class="space-y-3 relative z-10">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">Barcha Foydalanuvchilarga</span>
+            <h3 class="font-display text-3xl font-extrabold leading-tight">Buyurtmalarga 20% Chegirma</h3>
+            <p class="text-white/90 text-sm leading-relaxed">
+              Rasmiylashtirishda <strong class="underline">FOODGO20</strong> promokodini kiriting va sevimli taomlaringizni foydali narxda buyurtma qiling.
+            </p>
+          </div>
+          <div class="pt-7 flex items-center gap-3 relative z-10">
+            <button type="button" onclick="applyPromoFromOffer('FOODGO20')"
+              class="px-5 py-3 rounded-2xl bg-white text-[#F05A28] font-extrabold text-sm hover:bg-[#FFF8F0] transition-colors shadow">
+              FOODGO20 Kodni Qo‘llash
+            </button>
+          </div>
+          <div class="absolute -right-8 -bottom-8 w-44 h-44 rounded-full bg-white/10 pointer-events-none"></div>
+        </div>
+
+        <!-- Aksiya 2: Burger & Kokteyl Seti -->
+        <div class="rounded-3xl bg-white dark:bg-[#222225] overflow-hidden shadow-card border border-black/5 dark:border-white/10 flex flex-col">
+          <div class="relative h-48 overflow-hidden bg-[#FFF8F0] dark:bg-[#1E1E21]">
+            <img
+              src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
+              alt="Burger va Kokteyl Seti"
+              class="foodgo-img w-full h-full object-cover"
+            />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#477A55] text-white text-xs font-bold">TEJAMKOR SET</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-xl font-bold text-[#242424] dark:text-white">Do‘stona Burger & Sheyk Seti</h3>
+              <p class="text-sm text-gray-500 dark:text-gray-400 mt-1.5">
+                Dabl Vagyu Smash Burger + Karamel va Espresso Kokteyli birgalikda.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-black/5 dark:border-white/10 flex items-center justify-between">
+              <div>
+                <span class="text-xs line-through text-gray-400">112 000 so'm</span>
+                <p class="text-lg font-extrabold text-[#F05A28]">89 000 so'm</p>
+              </div>
+              <button type="button" onclick="claimComboOffer([1, 17])"
+                class="px-4 py-2.5 rounded-2xl bg-[#242424] dark:bg-white text-white dark:text-[#242424] hover:bg-[#F05A28] dark:hover:bg-[#F05A28] dark:hover:text-white font-bold text-xs transition-colors">
+                Savatga Qo‘shish
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aksiya 3: Kechki Sushi & Matcha Seti -->
+        <div class="rounded-3xl bg-white dark:bg-[#222225] overflow-hidden shadow-card border border-black/5 dark:border-white/10 flex flex-col">
+          <div class="relative h-48 overflow-hidden bg-[#FFF8F0] dark:bg-[#1E1E21]">
+            <img
+              src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80"
+              alt="Sushi va Matcha Kechki Seti"
+              class="foodgo-img w-full h-full object-cover"
+            />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#F05A28] text-white text-xs font-bold">MAXSUS TAKLIF</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-xl font-bold text-[#242424] dark:text-white">Tokio Kechki Sushi & Matcha</h3>
+              <p class="text-sm text-gray-500 dark:text-gray-400 mt-1.5">
+                Ajdaho Losos Rolli + Achchiq Tuna Rolli + Muzli Matcha Latte.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-black/5 dark:border-white/10 flex items-center justify-between">
+              <div>
+                <span class="text-xs line-through text-gray-400">186 000 so'm</span>
+                <p class="text-lg font-extrabold text-[#F05A28]">154 000 so'm</p>
+              </div>
+              <button type="button" onclick="claimComboOffer([7, 9, 18])"
+                class="px-4 py-2.5 rounded-2xl bg-[#242424] dark:bg-white text-white dark:text-[#242424] hover:bg-[#F05A28] dark:hover:bg-[#F05A28] dark:hover:text-white font-bold text-xs transition-colors">
+                To‘plamni Qo‘shish
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- G. BIZ HAQIMIZDA VA ALOQA BO'LIMLARI                                    -->
+  <!-- ===================================================================== -->
+  <section id="about" class="py-16 lg:py-24 bg-white dark:bg-[#121212] reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+          <img
+            src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=700&q=80"
+            alt="Oshpaz taom tayyorlash jarayoni"
+            class="foodgo-img rounded-3xl h-72 sm:h-80 w-full object-cover shadow-card"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=700&q=80"
+            alt="Yangi tabiiy mahsulotlar"
+            class="foodgo-img rounded-3xl h-72 sm:h-80 w-full object-cover shadow-card mt-8"
+          />
+        </div>
+
+        <div class="lg:col-span-6 space-y-6">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-[#477A55] dark:text-emerald-400">Biz Haqimizda</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-[#242424] dark:text-white leading-tight">
+            Mohir Oshpazlar Mahorati, Eshigingizgacha Yetkaziladi.
+          </h2>
+          <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+            FoodGo Toshkentdagi eng sara milliy osh markazlari, restoranlar va qandolatxonalar bilan hamkorlik qiladi. Har bir taom buyurtma berilgach yangi mahsulotlardan tayyorlanadi va maxsus termokuryerlar orqali issiq holda yetkaziladi.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-[#FFF8F0] dark:bg-[#1E1E21]">
+              <h4 class="font-bold text-[#242424] dark:text-white">Termo-himoyalangan Yetkazish</h4>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Pitsa va milliy taomlar issiq, sushi va ichimliklar esa salqin yetkaziladi.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#FFF8F0] dark:bg-[#1E1E21]">
+              <h4 class="font-bold text-[#242424] dark:text-white">Bepul Yetkazib Berish</h4>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">150 000 so'm va undan yuqori buyurtmalarga yetkazib berish mutlaqo bepul.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aloqa Formasi -->
+  <section id="contact" class="py-16 bg-[#FFF8F0]/60 dark:bg-[#171719] reveal">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white dark:bg-[#222225] rounded-[2rem] p-8 sm:p-12 shadow-card border border-black/5 dark:border-white/10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-5 space-y-4">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-[#F05A28]">24/7 Qo‘llab-quvvatlash</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#242424] dark:text-white">Savolingiz Bormi?</h2>
+          <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+            Buyurtma, hamkorlik yoki tadbirlar uchun katering xizmati bo‘yicha bizga yozing — operatorlarimiz tezda javob beradi.
+          </p>
+          <div class="space-y-2 text-sm font-semibold pt-2">
+            <p class="flex items-center gap-2.5"><span class="text-[#F05A28]">●</span> support@foodgo.uz</p>
+            <p class="flex items-center gap-2.5"><span class="text-[#477A55]">●</span> +998 (71) 200-36-63</p>
+          </div>
+        </div>
+
+        <form id="contact-form" class="md:col-span-7 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input type="text" required placeholder="Ismingiz"
+              class="w-full px-4 py-3 rounded-2xl bg-[#F3F3F3] dark:bg-[#18181B] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#F05A28]" />
+            <input type="email" required placeholder="Elektron pochta"
+              class="w-full px-4 py-3 rounded-2xl bg-[#F3F3F3] dark:bg-[#18181B] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#F05A28]" />
+          </div>
+          <textarea rows="3" required placeholder="Xabaringizni kiriting..."
+            class="w-full px-4 py-3 rounded-2xl bg-[#F3F3F3] dark:bg-[#18181B] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#F05A28]"></textarea>
+          <button type="submit"
+            class="px-6 py-3.5 rounded-2xl bg-[#F05A28] hover:bg-[#D94919] text-white font-bold text-sm shadow-glow transition-all">
+            Xabar Yuborish
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- J. FOOTER (PASTKI QISM)                                               -->
+  <!-- ===================================================================== -->
+  <footer class="bg-[#242424] text-white pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl bg-[#F05A28] flex items-center justify-center text-white">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M4 16a8 8 0 0 1 16 0H4Z" /><path d="M2 19h20" />
+              </svg>
+            </div>
+            <span class="font-display text-2xl font-extrabold">Food<span class="text-[#F05A28]">Go</span></span>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed max-w-sm">
+            Eng sara restoranlar, milliy oshxonalar va tezkor kuryerlik xizmati orqali mazali taomlarni uyingizgacha yetkazamiz.
+          </p>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="#home" aria-label="Telegram" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#F05A28] flex items-center justify-center transition-colors text-xs font-bold">TG</a>
+            <a href="#home" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#F05A28] flex items-center justify-center transition-colors text-xs font-bold">IG</a>
+            <a href="#home" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#F05A28] flex items-center justify-center transition-colors text-xs font-bold">FB</a>
+            <a href="#home" aria-label="YouTube" class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#F05A28] flex items-center justify-center transition-colors text-xs font-bold">YT</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="font-bold text-sm uppercase tracking-wider text-gray-300">Sahifalar</h4>
+          <ul class="space-y-2.5 text-sm text-gray-400">
+            <li><a href="#home" class="hover:text-[#F05A28] transition-colors">Bosh sahifa</a></li>
+            <li><a href="#categories" class="hover:text-[#F05A28] transition-colors">Kategoriyalar</a></li>
+            <li><a href="#restaurants" class="hover:text-[#F05A28] transition-colors">Restoranlar</a></li>
+            <li><a href="#menu" class="hover:text-[#F05A28] transition-colors">Menyu</a></li>
+            <li><a href="#offers" class="hover:text-[#F05A28] transition-colors">Aksiyalar</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="font-bold text-sm uppercase tracking-wider text-gray-300">Kabinet va Yordam</h4>
+          <ul class="space-y-2.5 text-sm text-gray-400">
+            <li><button type="button" onclick="openProfileModal('orders')" class="hover:text-[#F05A28] transition-colors">Buyurtmalar tarixi</button></li>
+            <li><button type="button" onclick="openProfileModal('favorites')" class="hover:text-[#F05A28] transition-colors">Sevimli taomlar</button></li>
+            <li><button type="button" onclick="openProfileModal('addresses')" class="hover:text-[#F05A28] transition-colors">Manzillarim</button></li>
+            <li><a href="#about" class="hover:text-[#F05A28] transition-colors">Biz haqimizda</a></li>
+            <li><a href="#contact" class="hover:text-[#F05A28] transition-colors">Aloqa</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-4 space-y-3">
+          <h4 class="font-bold text-sm uppercase tracking-wider text-gray-300">Maxsus Takliflar</h4>
+          <p class="text-sm text-gray-400">Haftalik aksiyalar va promokodlardan birinchilardan bo‘lib xabardor bo‘ling.</p>
+          <form id="newsletter-form" class="flex gap-2 pt-1">
+            <input type="email" required placeholder="Email manzilingiz"
+              class="flex-1 px-4 py-3 rounded-2xl bg-white/10 border border-white/10 text-sm text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#F05A28]" />
+            <button type="submit" class="px-5 py-3 rounded-2xl bg-[#F05A28] hover:bg-[#D94919] text-white font-bold text-sm transition-colors shrink-0">
+              Obuna
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+        <p>© 2026 FoodGo. Barcha huquqlar himoyalangan.</p>
+        <p>O‘zbekiston bo‘ylab tezkor taom yetkazib berish platformasi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- H. SIRG'ALUVCHI SAVAT PANELI (150,000 SO'M BEPUL YETKAZISH)          -->
+  <!-- ===================================================================== -->
+  <div id="cart-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="cart-drawer" aria-label="Buyurtma savati"
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-white dark:bg-[#18181B] z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+
+    <div class="px-6 py-5 border-b border-black/5 dark:border-white/10 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <h3 class="font-display text-xl font-extrabold">Buyurtma Savati</h3>
+        <span id="drawer-item-count" class="px-2.5 py-0.5 rounded-full bg-[#FFF8F0] dark:bg-[#222225] text-[#F05A28] text-xs font-extrabold">0 ta</span>
+      </div>
+      <button id="cart-close-btn" type="button" aria-label="Savatni yopish"
+        class="w-9 h-9 rounded-full bg-[#F3F3F3] dark:bg-[#222225] hover:bg-[#F05A28] hover:text-white flex items-center justify-center transition-colors">
+        ✕
+      </button>
+    </div>
+
+    <!-- 150,000 so'm Bepul Yetkazib Berish Indikatori -->
+    <div class="px-6 py-3 bg-[#FFF8F0] dark:bg-[#201E1D] border-b border-black/5 dark:border-white/10">
+      <p id="free-delivery-msg" class="text-xs font-bold text-[#242424] dark:text-gray-200 mb-1.5">
+        Bepul yetkazib berishgacha yana <span class="text-[#477A55]">150 000 so'm</span>
+      </p>
+      <div class="w-full h-2 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+        <div id="free-delivery-bar" class="h-full bg-[#477A55] transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Savatdagi Mahsulotlar -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+    <!-- Savat Pastki Hisob-Kitobi -->
+    <div id="cart-footer" class="p-6 border-t border-black/5 dark:border-white/10 bg-[#FAFAFA] dark:bg-[#141416] space-y-4">
+      <div class="flex gap-2">
+        <input id="cart-promo-input" type="text" placeholder="Promokod (masalan: FOODGO20)"
+          class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#222225] border border-black/10 dark:border-white/10 text-xs font-semibold uppercase focus:outline-none focus:ring-2 focus:ring-[#F05A28]" />
+        <button id="cart-promo-apply" type="button"
+          class="px-4 py-2.5 rounded-xl bg-[#242424] dark:bg-white text-white dark:text-[#242424] font-bold text-xs hover:bg-[#F05A28] dark:hover:bg-[#F05A28] dark:hover:text-white transition-colors">
+          Qo‘llash
+        </button>
+      </div>
+
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-gray-500 dark:text-gray-400">
+          <span>Oraliq jami</span>
+          <span id="cart-subtotal" class="font-semibold text-[#242424] dark:text-white">0 so'm</span>
+        </div>
+        <div class="flex justify-between text-gray-500 dark:text-gray-400">
+          <span>Yetkazib berish</span>
+          <span id="cart-delivery" class="font-semibold text-[#242424] dark:text-white">15 000 so'm</span>
+        </div>
+        <div id="cart-discount-row" class="hidden flex justify-between text-[#477A55] font-bold">
+          <span>Promokod chegirmasi (20%)</span>
+          <span id="cart-discount">-0 so'm</span>
+        </div>
+        <div class="flex justify-between text-base font-extrabold pt-2 border-t border-black/10 dark:border-white/10">
+          <span>Jami to‘lov</span>
+          <span id="cart-total" class="text-[#F05A28] text-lg">0 so'm</span>
+        </div>
+      </div>
+
+      <button id="proceed-checkout-btn" type="button"
+        class="w-full py-3.5 rounded-2xl bg-[#F05A28] hover:bg-[#D94919] text-white font-extrabold text-sm shadow-glow transition-all">
+        Buyurtmani Rasmiylashtirish
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- I. BUYURTMANI RASMIYLASHTIRISH (CHECKOUT) VA TASDIQLASH OYNALARI       -->
+  <!-- ===================================================================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
+    <div class="bg-white dark:bg-[#1C1C1F] w-full max-w-3xl rounded-[2rem] shadow-2xl overflow-hidden my-8 border border-black/5 dark:border-white/10">
+      <div class="px-6 sm:px-8 py-5 border-b border-black/5 dark:border-white/10 flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-2xl font-extrabold">Buyurtmani Rasmiylashtirish</h3>
+          <p class="text-xs text-gray-500 dark:text-gray-400">Ma’lumotlarni kiriting va buyurtmani tasdiqlang</p>
+        </div>
+        <button type="button" onclick="closeModal('checkout-modal')"
+          class="w-9 h-9 rounded-full bg-[#F3F3F3] dark:bg-[#28282C] hover:bg-[#F05A28] hover:text-white flex items-center justify-center transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <form id="checkout-form" class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 max-h-[80vh] overflow-y-auto">
+        <div class="lg:col-span-7 space-y-5">
+          <h4 class="font-bold text-xs uppercase tracking-wider text-[#F05A28]">1. Yetkazib Berish Ma’lumotlari</h4>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold mb-1.5">To‘liq ism-sharif *</label>
+              <input id="chk-name" type="text" required placeholder="Azizbek Karimov"
+                class="w-full px-4 py-2.5 rounded-xl bg-[#F3F3F3] dark:bg-[#26262A] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#F05A28]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1.5">Telefon raqam *</label>
+              <input id="chk-phone" type="tel" required placeholder="+998 90 123 45 67"
+                class="w-full px-4 py-2.5 rounded-xl bg-[#F3F3F3] dark:bg-[#26262A] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#F05A28]" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-1.5">Yetkazib berish manzili *</label>
+            <input id="chk-address" type="text" required placeholder="Chilonzor 9-kvartal, 14-uy, 28-xonadon"
+              class="w-full px-4 py-2.5 rounded-xl bg-[#F3F3F3] dark:bg-[#26262A] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#F05A28]" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-1.5">Kuryer uchun izoh (ixtiyoriy)</label>
+            <input id="chk-notes" type="text" placeholder="Domofon kodi, mo‘ljal yoki qo‘shimcha istaklar..."
+              class="w-full px-4 py-2.5 rounded-xl bg-[#F3F3F3] dark:bg-[#26262A] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#F05A28]" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-2">Yetkazish tezligi</label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="deliverySpeed" value="standard" checked class="peer sr-only" />
+                <div class="p-3 rounded-xl border-2 border-black/10 dark:border-white/10 peer-checked:border-[#F05A28] peer-checked:bg-[#FFF8F0] dark:peer-checked:bg-[#2A221E] transition-all">
+                  <p class="font-bold text-xs">Oddiy yetkazish</p>
+                  <p class="text-[11px] text-gray-500">25–35 daqiqa</p>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="deliverySpeed" value="priority" class="peer sr-only" />
+                <div class="p-3 rounded-xl border-2 border-black/10 dark:border-white/10 peer-checked:border-[#F05A28] peer-checked:bg-[#FFF8F0] dark:peer-checked:bg-[#2A221E] transition-all">
+                  <p class="font-bold text-xs">Tezkor (+10 000 so'm)</p>
+                  <p class="text-[11px] text-gray-500">15–22 daqiqa</p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <h4 class="font-bold text-xs uppercase tracking-wider text-[#F05A28]">2. To‘lov Usuli</h4>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="paymentMethod" value="cod" checked class="peer sr-only" onchange="togglePaymentFields()" />
+                <div class="p-3 rounded-xl border-2 border-black/10 dark:border-white/10 peer-checked:border-[#F05A28] peer-checked:bg-[#FFF8F0] dark:peer-checked:bg-[#2A221E]">
+                  <p class="font-bold text-xs">Naqd pul</p>
+                  <p class="text-[11px] text-gray-500">Kuryerga topshirish</p>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="paymentMethod" value="card" class="peer sr-only" onchange="togglePaymentFields()" />
+                <div class="p-3 rounded-xl border-2 border-black/10 dark:border-white/10 peer-checked:border-[#F05A28] peer-checked:bg-[#FFF8F0] dark:peer-checked:bg-[#2A221E]">
+                  <p class="font-bold text-xs">Demo Karta</p>
+                  <p class="text-[11px] text-gray-500">Uzcard / Humo / Visa</p>
+                </div>
+              </label>
+            </div>
+
+            <div id="demo-card-box" class="hidden p-4 rounded-2xl bg-[#FFF8F0] dark:bg-[#26262A] border border-[#F05A28]/30 space-y-3">
+              <p class="text-[11px] font-bold text-[#F05A28] leading-relaxed">
+                ⚠ Eslatma: Bu faqat namoyish (demo) karta interfeysi. Haqiqiy to‘lovlarni qabul qilish uchun backend va to‘lov shlyuzi (payment gateway) integratsiyasi talab etiladi.
+              </p>
+              <input id="chk-card-num" type="text" maxlength="19" placeholder="Karta raqami (masalan: 8600 1234 5678 9012)"
+                class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-[#1C1C1F] text-xs font-mono" />
+              <div class="grid grid-cols-2 gap-3">
+                <input id="chk-card-exp" type="text" maxlength="5" placeholder="OO/YY"
+                  class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-[#1C1C1F] text-xs font-mono" />
+                <input id="chk-card-cvc" type="text" maxlength="4" placeholder="CVV/CVC"
+                  class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-[#1C1C1F] text-xs font-mono" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[#FFF8F0] dark:bg-[#242428] p-6 rounded-3xl flex flex-col justify-between space-y-6">
+          <div>
+            <h4 class="font-display text-lg font-extrabold mb-4">Buyurtma Tarkibi</h4>
+            <div id="checkout-summary-items" class="space-y-2.5 max-h-48 overflow-y-auto pr-1 text-xs"></div>
+          </div>
+
+          <div class="space-y-2 pt-4 border-t border-black/10 dark:border-white/10 text-sm">
+            <div class="flex justify-between">
+              <span class="text-gray-500">Oraliq jami</span>
+              <span id="chk-subtotal" class="font-bold">0 so'm</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-500">Yetkazib berish</span>
+              <span id="chk-delivery" class="font-bold">0 so'm</span>
+            </div>
+            <div id="chk-discount-row" class="hidden flex justify-between text-[#477A55] font-bold">
+              <span>Chegirma</span>
+              <span id="chk-discount">-0 so'm</span>
+            </div>
+            <div class="flex justify-between text-lg font-extrabold pt-2 border-t border-black/10 dark:border-white/10">
+              <span>Jami</span>
+              <span id="chk-total" class="text-[#F05A28]">0 so'm</span>
+            </div>
+
+            <button type="submit"
+              class="w-full mt-4 py-3.5 rounded-2xl bg-[#F05A28] hover:bg-[#D94919] text-white font-extrabold text-sm shadow-glow transition-all">
+              Buyurtmani Tasdiqlash
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Buyurtma Qabul Qilinganligi Haqidagi Ekran -->
+      <div id="order-confirmation-screen" class="hidden p-8 sm:p-12 text-center space-y-5">
+        <div class="w-20 h-20 rounded-full bg-[#477A55]/15 text-[#477A55] flex items-center justify-center mx-auto text-4xl font-extrabold">
+          ✓
+        </div>
+        <span class="inline-block px-3.5 py-1 rounded-full bg-[#FFF8F0] dark:bg-[#26262A] text-[#F05A28] text-xs font-extrabold uppercase tracking-wider">
+          Buyurtma Qabul Qilindi • <span id="conf-order-id">#FG-8492</span>
+        </span>
+        <h3 class="font-display text-3xl font-extrabold">Taomingiz Tayyorlanmoqda!</h3>
+        <p class="text-sm text-gray-500 dark:text-gray-400 max-w-md mx-auto">
+          Rahmat, <strong id="conf-customer-name" class="text-[#242424] dark:text-white">Azizbek</strong>! Oshxona buyurtmangizni oldi, taxminiy yetkazish vaqti <strong>25–30 daqiqa</strong>.
+        </p>
+        <div class="pt-4 flex flex-wrap justify-center gap-3">
+          <button type="button" onclick="closeModal('checkout-modal'); openProfileModal('orders');"
+            class="px-6 py-3 rounded-2xl bg-[#242424] dark:bg-white text-white dark:text-[#242424] font-bold text-sm">
+            Buyurtmalar Tarixini Ko‘rish
+          </button>
+          <button type="button" onclick="closeModal('checkout-modal')"
+            class="px-6 py-3 rounded-2xl bg-[#F05A28] text-white font-bold text-sm">
+            Sahifaga Qaytish
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- J2. SHAXSIY KABINET MODALI                                             -->
+  <!-- ===================================================================== -->
+  <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
+    <div class="bg-white dark:bg-[#1C1C1F] w-full max-w-4xl rounded-[2rem] shadow-2xl overflow-hidden my-8 border border-black/5 dark:border-white/10">
+      <div class="px-6 sm:px-8 py-5 border-b border-black/5 dark:border-white/10 flex items-center justify-between bg-[#FFF8F0]/60 dark:bg-[#222225]">
+        <div class="flex items-center gap-3.5">
+          <div id="profile-avatar-letter" class="w-12 h-12 rounded-2xl bg-[#F05A28] text-white font-display font-extrabold text-xl flex items-center justify-center">
+            A
+          </div>
+          <div>
+            <h3 id="profile-header-name" class="font-display text-xl font-extrabold">Azizbek Karimov</h3>
+            <p id="profile-header-email" class="text-xs text-gray-500 dark:text-gray-400">azizbek@foodgo.uz • Doimiy mijoz</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('profile-modal')"
+          class="w-9 h-9 rounded-full bg-white dark:bg-[#2C2C30] hover:bg-[#F05A28] hover:text-white flex items-center justify-center transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <div class="px-6 sm:px-8 pt-4 border-b border-black/5 dark:border-white/10 flex gap-2 overflow-x-auto no-scrollbar">
+        <button type="button" data-profile-tab="info" class="profile-tab-btn px-4 py-2.5 text-xs font-extrabold border-b-2 border-[#F05A28] text-[#F05A28]">Shaxsiy ma’lumotlar</button>
+        <button type="button" data-profile-tab="addresses" class="profile-tab-btn px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-gray-500">Manzillar</button>
+        <button type="button" data-profile-tab="orders" class="profile-tab-btn px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-gray-500">Buyurtmalar tarixi</button>
+        <button type="button" data-profile-tab="favorites" class="profile-tab-btn px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-gray-500">Sevimlilar</button>
+        <button type="button" data-profile-tab="settings" class="profile-tab-btn px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-gray-500">Sozlamalar</button>
+      </div>
+
+      <div id="profile-tab-content" class="p-6 sm:p-8 max-h-[65vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TAOM VA RESTORAN BATAFSIL MODALI                                       -->
+  <!-- ===================================================================== -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
+    <div id="detail-modal-card" class="bg-white dark:bg-[#1C1C1F] w-full max-w-2xl rounded-[2rem] shadow-2xl overflow-hidden my-8 border border-black/5 dark:border-white/10"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST XABARNOMALAR VA YUQORIGA QAYTISH TUGMASI                        -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-xs w-full pointer-events-none"></div>
+
+  <button id="back-to-top" type="button" aria-label="Sahifa boshiga qaytish"
+    class="fixed bottom-5 left-5 z-40 w-11 h-11 rounded-full bg-[#242424] dark:bg-white text-white dark:text-[#242424] hover:bg-[#F05A28] dark:hover:bg-[#F05A28] dark:hover:text-white shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300">
+    ↑
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- VANILLA JAVASCRIPT LOGIKASI                                           -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * FOODGO — O'ZBEK TILIDAGI TO'LIQ PLATFORMASI
+     * Har bir rasm uchun avtomatik SVG/Data-URI fallback o'rnatilgan (0 ta buzilgan rasm).
+     */
+
+    // SVG Fallback Generator (hech qachon tashqi xatolik bermaydi)
+    function createFallbackDataUri(label = 'FoodGo') {
+      const safeText = String(label).slice(0, 22).replace(/[<>&"]/g, '');
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+          <defs>
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF8F0"/>
+              <stop offset="100%" stop-color="#FFE6D5"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="600" fill="url(#bg)"/>
+          <circle cx="400" cy="240" r="78" fill="#F05A28" fill-opacity="0.14"/>
+          <path d="M352 260a48 48 0 0 1 96 0h-96Zm-14 16h124" stroke="#F05A28" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <circle cx="400" cy="202" r="8" fill="#477A55"/>
+          <text x="400" y="365" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="bold" fill="#242424">${safeText}</text>
+          <text x="400" y="405" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="#477A55">FoodGo • Mazali Taomlar</text>
+        </svg>
+      `.trim();
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function applyImageFallbacks(root = document) {
+      root.querySelectorAll('img.foodgo-img').forEach(img => {
+        const fallback = createFallbackDataUri(img.alt || 'FoodGo');
+        if (!img.dataset.fallbackBound) {
+          img.dataset.fallbackBound = '1';
+          img.addEventListener('error', () => {
+            if (img.src !== fallback) {
+              img.src = fallback;
+            }
+          });
+        }
+        if (img.complete && img.naturalWidth === 0) {
+          img.src = fallback;
+        }
+      });
+    }
+
+    // 9 ta Kategoriya
+    const CATEGORIES = [
+      { id: 'Burgerlar', name: 'Burgerlar', img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80' },
+      { id: 'Pitsa', name: 'Pitsa', img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=80' },
+      { id: 'Sushi', name: 'Sushi', img: 'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=500&q=80' },
+      { id: 'Pasta', name: 'Pasta', img: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=500&q=80' },
+      { id: 'Desertlar', name: 'Desertlar', img: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=500&q=80' },
+      { id: 'Salatlar', name: 'Salatlar', img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=80' },
+      { id: 'Fastfud', name: 'Fastfud', img: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=500&q=80' },
+      { id: 'Ichimliklar', name: 'Ichimliklar', img: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=500&q=80' },
+      { id: 'Milliy taomlar', name: 'Milliy taomlar', img: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=500&q=80' }
+    ];
+
+    // 8 ta Restoran
+    const RESTAURANTS = [
+      {
+        id: 'r1',
+        name: 'Chorsu Milliy Osh Markazi',
+        category: 'Milliy taomlar',
+        rating: 4.9,
+        reviews: 890,
+        deliveryTime: '20–30 daq',
+        deliveryFee: 0,
+        isOpen: true,
+        img: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
+        tagline: 'Toshkent to‘y oshi, ziralik kaboblar, tandir go‘sht va yangi nonlar.',
+        menuIds: [20, 21]
+      },
+      {
+        id: 'r2',
+        name: 'Ember & Brioche Burger House',
+        category: 'Burgerlar • Fastfud',
+        rating: 4.9,
+        reviews: 640,
+        deliveryTime: '20–30 daq',
+        deliveryFee: 0,
+        isOpen: true,
+        img: 'https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=800&q=80',
+        tagline: 'Sersuv mol go‘shtli smash burgerlar, yumshoq bulochka va maxsus souslar.',
+        menuIds: [1, 2, 3, 15]
+      },
+      {
+        id: 'r3',
+        name: 'Forno Antico Pizzeria',
+        category: 'Pitsa • Pasta',
+        rating: 4.8,
+        reviews: 512,
+        deliveryTime: '25–35 daq',
+        deliveryFee: 14000,
+        isOpen: true,
+        img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+        tagline: 'Tosh pechda pishirilgan italyan pitsalari va uy uslubidagi pastalar.',
+        menuIds: [4, 5, 6, 10, 11]
+      },
+      {
+        id: 'r4',
+        name: 'Kuro Sushi & Matcha Bar',
+        category: 'Sushi • Ichimliklar',
+        rating: 4.9,
+        reviews: 780,
+        deliveryTime: '25–40 daq',
+        deliveryFee: 0,
+        isOpen: true,
+        img: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80',
+        tagline: 'Yangi lososli rollar, sashimi setlari va tabiiy matcha ichimliklari.',
+        menuIds: [7, 8, 9, 18]
+      },
+      {
+        id: 'r5',
+        name: 'Verdant Salat va Sog‘lom Ovqat',
+        category: 'Salatlar • Ichimliklar',
+        rating: 4.7,
+        reviews: 390,
+        deliveryTime: '18–28 daq',
+        deliveryFee: 12000,
+        isOpen: true,
+        img: 'https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=800&q=80',
+        tagline: 'Yangi ko‘katlar, kinoa boullar, gril losos va tetiklantiruvchi limonadlar.',
+        menuIds: [13, 14, 19]
+      },
+      {
+        id: 'r6',
+        name: 'Maison Sucrée Qandolatxonasi',
+        category: 'Desertlar • Ichimliklar',
+        rating: 4.9,
+        reviews: 820,
+        deliveryTime: '15–25 daq',
+        deliveryFee: 0,
+        isOpen: true,
+        img: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80',
+        tagline: 'Issiq shokoladli lava kek, pista tiramisu va qaymoqli kokteyllar.',
+        menuIds: [12, 22, 17]
+      },
+      {
+        id: 'r7',
+        name: 'Crisp & Crunch Street',
+        category: 'Fastfud • Burgerlar',
+        rating: 4.6,
+        reviews: 310,
+        deliveryTime: '15–25 daq',
+        deliveryFee: 10000,
+        isOpen: true,
+        img: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80',
+        tagline: 'Qarsildoq kartoshka fri, achchiq tovuqli burger va ko‘cha takolari.',
+        menuIds: [3, 15, 16]
+      },
+      {
+        id: 'r8',
+        name: 'Osteria Bella Trattoria',
+        category: 'Pasta • Pitsa',
+        rating: 4.8,
+        reviews: 295,
+        deliveryTime: '35–45 daq',
+        deliveryFee: 18000,
+        isOpen: false,
+        img: 'https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?auto=format&fit=crop&w=800&q=80',
+        tagline: 'Qo‘lda tayyorlangan tagliatelle, parmezan va qo‘ziqorinli italyan taomlari.',
+        menuIds: [10, 11, 5]
+      }
+    ];
+
+    // 22 ta Noyob Taom (har biri o'z alohida fotosuratiga ega)
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: 'Dabl Vagyu Tryufel Burger',
+        category: 'Burgerlar',
+        popular: true,
+        price: 68000,
+        oldPrice: 78000,
+        discount: '-13%',
+        rating: 4.9,
+        prepTime: '18 daq',
+        restaurant: 'Ember & Brioche',
+        desc: 'Ikki qavatli sersuv mol go‘shti kotleti, eritilgan pishloq, karamellashgan piyoz va maxsus tryufel sousi.',
+        img: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 2,
+        name: 'Duduklangan Bekonli Chizburger',
+        category: 'Burgerlar',
+        popular: true,
+        price: 59000,
+        oldPrice: null,
+        discount: null,
+        rating: 4.8,
+        prepTime: '16 daq',
+        restaurant: 'Ember & Brioche',
+        desc: 'Dudlangan bekon, cheddar pishlog‘i, qarsildoq piyoz halqalari va tutunli barbekyu sousi.',
+        img: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 3,
+        name: 'Qarsildoq Achchiq Tovuqli Burger',
+        category: 'Burgerlar',
+        popular: false,
+        price: 52000,
+        oldPrice: 59000,
+        discount: '-12%',
+        rating: 4.7,
+        prepTime: '15 daq',
+        restaurant: 'Crisp & Crunch Street',
+        desc: 'Maxsus ziravorlarda marinadlangan qarsildoq tovuq filesi, bodring va mayin qaymoqli sous.',
+        img: 'https://images.unsplash.com/photo-1615297928064-24977384d0da?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 4,
+        name: 'Margarita Burrata Pitsa',
+        category: 'Pitsa',
+        popular: true,
+        price: 76000,
+        oldPrice: null,
+        discount: null,
+        rating: 4.9,
+        prepTime: '20 daq',
+        restaurant: 'Forno Antico Pizzeria',
+        desc: 'Pishloqli burrata, shirin pomidor sousi, yangi rayhon barglari va zaytun moyi bilan pechda pishirilgan.',
+        img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 5,
+        name: 'Diavola Pepperoni va Achchiq Asal',
+        category: 'Pitsa',
+        popular: true,
+        price: 84000,
+        oldPrice: 95000,
+        discount: '-12%',
+        rating: 4.9,
+        prepTime: '22 daq',
+        restaurant: 'Forno Antico Pizzeria',
+        desc: 'Xushbo‘y pepperoni kolbasasi, motsarella pishlog‘i va yengil achchiq tabiiy asal uyg‘unligi.',
+        img: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 6,
+        name: 'O‘rmon Qo‘ziqorinli Pitsa',
+        category: 'Pitsa',
+        popular: false,
+        price: 82000,
+        oldPrice: null,
+        discount: null,
+        rating: 4.8,
+        prepTime: '24 daq',
+        restaurant: 'Forno Antico Pizzeria',
+        desc: 'Qovurilgan qo‘ziqorinlar, fontina pishlog‘i, tog‘ jambilasi va aromatik yog‘ bilan.',
+        img: 'https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 7,
+        name: 'Ajdaho Losos Rolli (8 dona)',
+        category: 'Sushi',
+        popular: true,
+        price: 74000,
+        oldPrice: 85000,
+        discount: '-13%',
+        rating: 4.9,
+        prepTime: '18 daq',
+        restaurant: 'Kuro Sushi & Matcha Bar',
+        desc: 'Yengil qovurilgan losos, avakado, krevetka va unagi sousi bilan bezatilgan maxsus roll.',
+        img: 'https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 8,
+        name: 'Bosh Oshpaz Sushi va Sashimi Seti',
+        category: 'Sushi',
+        popular: true,
+        price: 112000,
+        oldPrice: null,
+        discount: null,
+        rating: 4.9,
+        prepTime: '20 daq',
+        restaurant: 'Kuro Sushi & Matcha Bar',
+        desc: '14 bo‘lakdan iborat saralangan losos, tunes va dengiz mahsulotlari to‘plami, vasabi va zanjabil bilan.',
+        img: 'https://images.unsplash.com/photo-1583623025817-d180a2221d0a?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 9,
+        name: 'Qarsildoq Achchiq Tuna Rolli',
+        category: 'Sushi',
+        popular: false,
+        price: 64000,
+        oldPrice: null,
+        discount: null,
+        rating: 4.7,
+        prepTime: '15 daq',
+        restaurant: 'Kuro Sushi & Matcha Bar',
+        desc: 'Mayda to‘g‘ralgan tunes, avakado, kunjut va qarsildoq qobiqli mazali roll.',
+        img: 'https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 10,
+        name: 'Tagliatelle Parmezan va Tryufel',
+        category: 'Pasta',
+        popular: true,
+        price: 72000,
+        oldPrice: null,
+        discount: null,
+        rating: 4.8,
+        prepTime: '19 daq',
+        restaurant: 'Osteria Bella Trattoria',
+        desc: 'Yangi tayyorlangan italyan pastasi, qaymoqli parmezan sousi va xushbo‘y ziravorlar.',
+        img: 'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 11,
+        name: 'Rigatoni Alla Vodka Pastasi',
+        category: 'Pasta',
+        popular: false,
+        price: 66000,
+        oldPrice: 74000,
+        discount: '-11%',
+        rating: 4.8,
+        prepTime: '17 daq',
+        restaurant: 'Forno Antico Pizzeria',
+        desc: 'Mayin pomidor-qaymoqli sousda pishirilgan rigatoni pastasi va rayhon ifori.',
+        img: 'https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 12,
+        name: 'Issiq Shokoladli Lava Kek',
+        category: 'Desertlar',
+        popular: true,
+        price: 38000,
+        oldPrice: null,
+        discount: null,
+        rating: 4.9,
+        prepTime: '12 daq',
+        restaurant: 'Maison Sucrée Qandolatxonasi',
+        desc: 'Ichidan oquvchi issiq shokolad markaziga ega kek, vanilli muzqaymoq bilan tortiladi.',
+        img: 'https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 13,
+        name: 'O‘rta Yer Dengizi Avakado Salat',
+        category: 'Salatlar',
+        popular: false,
+        price: 49000,
+        oldPrice: null,
+        discount: null,
+        rating: 4.7,
+        prepTime: '12 daq',
+        restaurant: 'Verdant Salat va Sog‘lom Ovqat',
+        desc: 'Avakado, cherri pomidor, feta pishlog‘i, bodring, zaytun va limon-ko‘katli zapravka.',
+        img: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 14,
+        name: 'Gril Lososli Sezar Salati',
+        category: 'Salatlar',
+        popular: true,
+        price: 69000,
+        oldPrice: 77000,
+        discount: '-10%',
+        rating: 4.8,
+        prepTime: '15 daq',
+        restaurant: 'Verdant Salat va Sog‘lom Ovqat',
+        desc: 'Grilda pishirilgan losos bo‘lagi, aysberg barglari, qarsildoq suxarik va maxsus Sezar sousi.',
+        img: 'https://images.unsplash.com/photo-1546793665-c74683f339c1?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 15,
+        name: 'Parmezan va Ko‘katli Kartoshka Fri',
+        category: 'Fastfud',
+        popular: true,
+        price: 29000,
+        oldPrice: null,
+        discount: null,
+        rating: 4.8,
+        prepTime: '10 daq',
+        restaurant: 'Crisp & Crunch Street',
+        desc: 'Tilla tusli qarsildoq kartoshka bo‘laklari, maydalangan pishloq, ko‘kat va sarimsoqli sous.',
+        img: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 16,
+        name: 'Qarsildoq Baliqli Ko‘cha Tako (3 dona)',
+        category: 'Fastfud',
+        popular: false,
+        price: 54000,
+        oldPrice: null,
+        discount: null,
+        rating: 4.7,
+        prepTime: '14 daq',
+        restaurant: 'Crisp & Crunch Street',
+        desc: 'Yumshoq tortilyada qarsildoq baliq filesi, yangi salsa va qaymoqli sous.',
+        img: 'https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 17,
+        name: 'Karamel va Espresso Kokteyli',
+        category: 'Ichimliklar',
+        popular: false,
+        price: 34000,
+        oldPrice: null,
+        discount: null,
+        rating: 4.8,
+        prepTime: '8 daq',
+        restaurant: 'Maison Sucrée Qandolatxonasi',
+        desc: 'Suyuq karamel, quyuq espresso va qaymoqli muzqaymoqdan tayyorlangan tetiklantiruvchi kokteyl.',
+        img: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 18,
+        name: 'Muzli Matcha Latte',
+        category: 'Ichimliklar',
+        popular: true,
+        price: 32000,
+        oldPrice: null,
+        discount: null,
+        rating: 4.9,
+        prepTime: '6 daq',
+        restaurant: 'Kuro Sushi & Matcha Bar',
+        desc: 'Yapon matcha choyi va sovuq sut uyg‘unligidagi xushbo‘y va tetiklantiruvchi ichimlik.',
+        img: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 19,
+        name: 'Apelsin va Yalpiqli Limonad',
+        category: 'Ichimliklar',
+        popular: false,
+        price: 26000,
+        oldPrice: null,
+        discount: null,
+        rating: 4.7,
+        prepTime: '5 daq',
+        restaurant: 'Verdant Salat va Sog‘lom Ovqat',
+        desc: 'Yangi siqilgan apelsin sharbati, xushbo‘y yalpiz barglari, laym va salqin gazlangan suv.',
+        img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 20,
+        name: 'Toshkent Bayrami Oshi (Porsiya)',
+        category: 'Milliy taomlar',
+        popular: true,
+        price: 58000,
+        oldPrice: 66000,
+        discount: '-12%',
+        rating: 4.9,
+        prepTime: '22 daq',
+        restaurant: 'Chorsu Milliy Osh Markazi',
+        desc: 'Lazer guruchi, sersuv mol go‘shti, sariq sabzi, no‘xat, mayiz va bedana tuxumi bilan an’anaviy osh.',
+        img: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 21,
+        name: 'Cho‘g‘da Pishirilgan Qo‘y Kabobi',
+        category: 'Milliy taomlar',
+        popular: false,
+        price: 64000,
+        oldPrice: null,
+        discount: null,
+        rating: 4.8,
+        prepTime: '24 daq',
+        restaurant: 'Chorsu Milliy Osh Markazi',
+        desc: 'Tabiiy ko‘mir cho‘g‘ida pishirilgan sersuv qo‘y go‘shti kabobi, piyoz salati va issiq patir bilan.',
+        img: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 22,
+        name: 'Pistali Italiya Tiramisusi',
+        category: 'Desertlar',
+        popular: true,
+        price: 42000,
+        oldPrice: 48000,
+        discount: '-13%',
+        rating: 4.9,
+        prepTime: '10 daq',
+        restaurant: 'Maison Sucrée Qandolatxonasi',
+        desc: 'Kofeli pechenye, mayin maskarpone kremi va maydalangan pista mag‘zi bilan nozik desert.',
+        img: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=700&q=80'
+      }
+    ];
+
+    // LocalStorage Kalitlari
+    const STORAGE_KEYS = {
+      CART: 'foodgo_uz_cart_v1',
+      FAVORITES: 'foodgo_uz_favorites_v1',
+      USER: 'foodgo_uz_user_v1',
+      THEME: 'foodgo_uz_theme_v1',
+      PROMO: 'foodgo_uz_promo_v1'
+    };
+
+    const defaultUser = {
+      name: 'Azizbek Karimov',
+      email: 'azizbek@foodgo.uz',
+      phone: '+998 90 123 45 67',
+      addresses: [
+        { id: 'addr1', label: 'Uy', street: 'Chilonzor 9-kvartal, 14-uy, Toshkent', isDefault: true },
+        { id: 'addr2', label: 'Ofis', street: 'Amir Temur shoh ko‘chasi 108, Yunusobod, Toshkent', isDefault: false }
+      ],
+      orders: [
+        {
+          id: 'FG-7914',
+          date: '28-Noy, 2026',
+          items: ['Toshkent Bayrami Oshi (x1)', 'Parmezan va Ko‘katli Kartoshka Fri (x1)'],
+          total: 87000,
+          status: 'Yetkazildi'
+        },
+        {
+          id: 'FG-7602',
+          date: '19-Noy, 2026',
+          items: ['Ajdaho Losos Rolli (x1)', 'Muzli Matcha Latte (x1)'],
+          total: 106000,
+          status: 'Yetkazildi'
+        }
+      ]
+    };
+
+    let state = {
+      cart: JSON.parse(localStorage.getItem(STORAGE_KEYS.CART)) || [],
+      favorites: JSON.parse(localStorage.getItem(STORAGE_KEYS.FAVORITES)) || { products: [1, 4, 20], restaurants: ['r1'] },
+      user: JSON.parse(localStorage.getItem(STORAGE_KEYS.USER)) || defaultUser,
+      promoApplied: localStorage.getItem(STORAGE_KEYS.PROMO) === 'FOODGO20',
+      activeCategory: 'Hammasi',
+      menuSearch: '',
+      menuSort: 'popular',
+      restaurantSearch: '',
+      restaurantFilter: 'all',
+      activeProfileTab: 'info'
+    };
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart));
+      localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify(state.favorites));
+      localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(state.user));
+      localStorage.setItem(STORAGE_KEYS.PROMO, state.promoApplied ? 'FOODGO20' : '');
+    }
+
+    function formatSom(amount) {
+      const rounded = Math.round(Number(amount) || 0);
+      return rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + " so'm";
+    }
+
+    // Toast Xabarnomalar
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const accent = type === 'error' ? 'bg-red-600' : type === 'info' ? 'bg-[#242424]' : 'bg-[#477A55]';
+      const symbol = type === 'error' ? '!' : type === 'info' ? '★' : '✓';
+
+      toast.className = 'pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-white dark:bg-[#242428] text-[#242424] dark:text-white shadow-2xl border border-black/5 dark:border-white/10 transform translate-y-4 opacity-0 transition-all duration-300';
+      toast.innerHTML = `
+        <span class="w-6 h-6 rounded-full ${accent} text-white text-xs font-extrabold flex items-center justify-center shrink-0">${symbol}</span>
+        <p class="text-xs font-bold leading-snug">${message}</p>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => toast.classList.remove('translate-y-4', 'opacity-0'));
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // Rejim (Kunduzgi / Tungi)
+    function initTheme() {
+      if (localStorage.getItem(STORAGE_KEYS.THEME) === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+      showToast(isDark ? 'Tungi rejim yoqildi' : 'Kunduzgi rejim yoqildi', 'info');
+    }
+
+    // Kategoriyalarni Chizish
+    function renderCategories() {
+      const grid = document.getElementById('categories-grid');
+      grid.innerHTML = CATEGORIES.map(cat => {
+        const count = PRODUCTS.filter(p => p.category === cat.id).length;
+        const selected = state.activeCategory === cat.id;
+        return `
+          <button type="button" onclick="selectCategoryFromCard('${cat.id}')"
+            class="group text-left rounded-3xl p-3 transition-all duration-300 border ${
+              selected
+                ? 'bg-[#F05A28] text-white border-[#F05A28] shadow-glow -translate-y-1'
+                : 'bg-[#FFF8F0]/70 dark:bg-[#1E1E21] hover:bg-white dark:hover:bg-[#26262A] border-black/5 dark:border-white/10 hover:shadow-card hover:-translate-y-1'
+            }">
+            <div class="w-full aspect-square rounded-2xl overflow-hidden mb-3 bg-[#FFF8F0] dark:bg-[#28282C]">
+              <img src="${cat.img}" alt="${cat.name}" class="foodgo-img w-full h-full object-cover img-zoom" />
+            </div>
+            <h3 class="font-bold text-xs sm:text-sm truncate">${cat.name}</h3>
+            <p class="text-[11px] font-semibold mt-0.5 ${selected ? 'text-white/90' : 'text-gray-500 dark:text-gray-400'}">
+              ${count} ta taom
+            </p>
+          </button>
+        `;
+      }).join('');
+      applyImageFallbacks(grid);
+    }
+
+    function selectCategoryFromCard(categoryId) {
+      state.activeCategory = categoryId;
+      renderCategories();
+      renderMenuFilterPills();
+      renderMenu();
+      document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Menyu "${categoryId}" bo‘yicha filtrlandi`, 'info');
+    }
+
+    // Restoranlarni Chizish
+    function renderRestaurants() {
+      const grid = document.getElementById('restaurants-grid');
+      const query = state.restaurantSearch.toLowerCase().trim();
+
+      const filtered = RESTAURANTS.filter(r => {
+        const matchesSearch = !query || r.name.toLowerCase().includes(query) || r.category.toLowerCase().includes(query);
+        if (!matchesSearch) return false;
+        if (state.restaurantFilter === 'open') return r.isOpen;
+        if (state.restaurantFilter === 'free_delivery') return r.deliveryFee === 0;
+        if (state.restaurantFilter === 'top_rated') return r.rating >= 4.8;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-12 text-center bg-white dark:bg-[#222225] rounded-3xl">
+            <p class="font-display text-xl font-bold">Mos restoran topilmadi</p>
+            <p class="text-xs text-gray-500 mt-1">Qidiruv so‘zini yoki filtrni o‘zgartirib ko‘ring.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(r => {
+        const isFav = state.favorites.restaurants.includes(r.id);
+        return `
+          <article class="group bg-white dark:bg-[#222225] rounded-3xl overflow-hidden shadow-soft hover:shadow-card border border-black/5 dark:border-white/10 transition-all duration-300 flex flex-col">
+            <div class="relative h-48 overflow-hidden cursor-pointer bg-[#FFF8F0] dark:bg-[#1E1E21]" onclick="openRestaurantModal('${r.id}')">
+              <img src="${r.img}" alt="${r.name}" class="foodgo-img w-full h-full object-cover img-zoom" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
+
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider ${
+                r.isOpen ? 'bg-[#477A55] text-white' : 'bg-gray-800/90 text-gray-200'
+              }">
+                ${r.isOpen ? '● Ochiq' : 'Yopiq'}
+              </span>
+
+              <button type="button" onclick="event.stopPropagation(); toggleFavorite('restaurants', '${r.id}')"
+                aria-label="${r.name} restoranini sevimlilarga qo‘shish"
+                class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/90 dark:bg-[#1C1C1F]/90 flex items-center justify-center shadow hover:scale-110 transition-transform ${
+                  isFav ? 'text-[#F05A28]' : 'text-gray-400'
+                }">
+                ${isFav ? '♥' : '♡'}
+              </button>
+
+              <span class="absolute bottom-3 left-3.5 px-2.5 py-1 rounded-xl bg-white/95 text-[#242424] text-xs font-extrabold">
+                ⏱ ${r.deliveryTime}
+              </span>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div class="cursor-pointer" onclick="openRestaurantModal('${r.id}')">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-display text-lg font-bold leading-snug group-hover:text-[#F05A28] transition-colors">${r.name}</h3>
+                  <span class="px-2 py-0.5 rounded-lg bg-[#FFF8F0] dark:bg-[#2C2C30] text-xs font-extrabold text-[#242424] dark:text-white shrink-0">
+                    ★ ${r.rating}
+                  </span>
+                </div>
+                <p class="text-xs font-semibold text-[#477A55] dark:text-emerald-400 mt-1">${r.category}</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-2 line-clamp-2">${r.tagline}</p>
+              </div>
+
+              <div class="mt-4 pt-3.5 border-t border-black/5 dark:border-white/10 flex items-center justify-between">
+                <span class="text-xs font-bold ${r.deliveryFee === 0 ? 'text-[#477A55]' : 'text-gray-500 dark:text-gray-400'}">
+                  ${r.deliveryFee === 0 ? '✓ Bepul yetkazish' : `Yetkazish: ${formatSom(r.deliveryFee)}`}
+                </span>
+                <button type="button" onclick="openRestaurantModal('${r.id}')"
+                  class="text-xs font-extrabold text-[#F05A28] hover:underline">
+                  Menyu →
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+      applyImageFallbacks(grid);
+    }
+
+    // Menyu Filtrlari va Taomlar
+    function renderMenuFilterPills() {
+      const pills = ['Hammasi', 'Mashhur', ...CATEGORIES.map(c => c.id)];
+      const container = document.getElementById('menu-filter-pills');
+      container.innerHTML = pills.map(cat => {
+        const active = state.activeCategory === cat;
+        return `
+          <button type="button" onclick="setMenuCategory('${cat}')"
+            class="px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap transition-all ${
+              active
+                ? 'bg-[#F05A28] text-white shadow-glow'
+                : 'bg-[#F3F3F3] dark:bg-[#222225] text-[#242424] dark:text-gray-300 hover:bg-[#FFF8F0] dark:hover:bg-[#2A2A2E]'
+            }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setMenuCategory(cat) {
+      state.activeCategory = cat;
+      renderCategories();
+      renderMenuFilterPills();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById('menu-grid');
+      const query = state.menuSearch.toLowerCase().trim();
+
+      const items = PRODUCTS.filter(p => {
+        const matchesCat =
+          state.activeCategory === 'Hammasi'
+            ? true
+            : state.activeCategory === 'Mashhur'
+            ? p.popular
+            : p.category === state.activeCategory;
+        const matchesQuery =
+          !query ||
+          p.name.toLowerCase().includes(query) ||
+          p.desc.toLowerCase().includes(query) ||
+          p.category.toLowerCase().includes(query) ||
+          p.restaurant.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (state.menuSort === 'price-asc') {
+        items.sort((a, b) => a.price - b.price);
+      } else if (state.menuSort === 'price-desc') {
+        items.sort((a, b) => b.price - a.price);
+      } else if (state.menuSort === 'rating') {
+        items.sort((a, b) => b.rating - a.rating);
+      } else {
+        items.sort((a, b) => Number(b.popular) - Number(a.popular));
+      }
+
+      document.getElementById('menu-result-count').textContent = `${items.length} ta mazali taom ko‘rsatilmoqda`;
+      const resetBtn = document.getElementById('menu-reset-btn');
+      if (state.activeCategory !== 'Hammasi' || query !== '') {
+        resetBtn.classList.remove('hidden');
+      } else {
+        resetBtn.classList.add('hidden');
+      }
+
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-16 text-center bg-[#FFF8F0]/60 dark:bg-[#1E1E21] rounded-3xl">
+            <p class="font-display text-2xl font-bold">Taom topilmadi</p>
+            <p class="text-sm text-gray-500 mt-1">Boshqa kalit so‘z bilan qidiring yoki filtrni tozalang.</p>
+            <button type="button" onclick="resetMenuFilters()" class="mt-4 px-5 py-2.5 rounded-2xl bg-[#F05A28] text-white text-xs font-bold">
+              Barcha 22 taomni ko‘rish
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => {
+        const isFav = state.favorites.products.includes(item.id);
+        return `
+          <article class="group bg-white dark:bg-[#1E1E21] rounded-3xl overflow-hidden shadow-soft hover:shadow-card border border-black/5 dark:border-white/10 transition-all duration-300 flex flex-col">
+            <div class="relative h-48 overflow-hidden cursor-pointer bg-[#FFF8F0] dark:bg-[#28282C]" onclick="openProductModal(${item.id})">
+              <img src="${item.img}" alt="${item.name}" class="foodgo-img w-full h-full object-cover img-zoom" />
+
+              ${item.discount ? `
+                <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-[#F05A28] text-white text-[10px] font-extrabold tracking-wide shadow">
+                  ${item.discount}
+                </span>
+              ` : ''}
+
+              <button type="button" onclick="event.stopPropagation(); toggleFavorite('products', ${item.id})"
+                aria-label="${item.name} taomini sevimlilarga qo‘shish"
+                class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/90 dark:bg-[#1C1C1F]/90 flex items-center justify-center shadow hover:scale-110 transition-transform ${
+                  isFav ? 'text-[#F05A28]' : 'text-gray-400'
+                }">
+                ${isFav ? '♥' : '♡'}
+              </button>
+
+              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-bold">
+                <span class="px-2.5 py-1 rounded-xl bg-black/70 text-white">⏱ ${item.prepTime}</span>
+                <span class="px-2.5 py-1 rounded-xl bg-white/95 text-[#242424] shadow-2xs">★ ${item.rating}</span>
+              </div>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-[#477A55] dark:text-emerald-400 mb-1">
+                  <span>${item.category}</span>
+                  <span class="text-gray-400 truncate max-w-[135px]">${item.restaurant}</span>
+                </div>
+                <h3 onclick="openProductModal(${item.id})"
+                  class="font-display text-lg font-bold text-[#242424] dark:text-white leading-snug cursor-pointer hover:text-[#F05A28] transition-colors">
+                  ${item.name}
+                </h3>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1.5 line-clamp-2 leading-relaxed">
+                  ${item.desc}
+                </p>
+              </div>
+
+              <div class="mt-5 pt-3.5 border-t border-black/5 dark:border-white/10 flex items-center justify-between gap-2">
+                <div>
+                  ${item.oldPrice ? `<span class="text-[11px] line-through text-gray-400 block leading-none">${formatSom(item.oldPrice)}</span>` : ''}
+                  <span class="text-sm sm:text-base font-extrabold text-[#242424] dark:text-white">${formatSom(item.price)}</span>
+                </div>
+
+                <button type="button" onclick="addToCart(${item.id}, 1)"
+                  class="px-4 py-2.5 rounded-2xl bg-[#F05A28] hover:bg-[#D94919] text-white font-bold text-xs shadow-2xs hover:shadow-glow transition-all active:scale-95 shrink-0">
+                  + Savatga
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+      applyImageFallbacks(grid);
+    }
+
+    function resetMenuFilters() {
+      state.activeCategory = 'Hammasi';
+      state.menuSearch = '';
+      document.getElementById('menu-search').value = '';
+      renderCategories();
+      renderMenuFilterPills();
+      renderMenu();
+    }
+
+    // Savat Tizimi (150,000 so'm Bepul Yetkazish)
+    function addToCart(productId, qty = 1, customNote = '') {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = state.cart.find(c => c.productId === productId && c.note === customNote);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        state.cart.push({ productId, qty, note: customNote });
+      }
+
+      saveState();
+      updateCartUI(true);
+      showToast(`"${product.name}" savatga qo‘shildi`);
+    }
+
+    function updateCartQty(index, delta) {
+      if (!state.cart[index]) return;
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      saveState();
+      updateCartUI(false);
+    }
+
+    function removeCartItem(index) {
+      state.cart.splice(index, 1);
+      saveState();
+      updateCartUI(false);
+      showToast('Mahsulot savatdan olib tashlandi', 'info');
+    }
+
+    function calculateCartTotals() {
+      let subtotal = 0;
+      let totalItems = 0;
+
+      state.cart.forEach(entry => {
+        const product = PRODUCTS.find(p => p.id === entry.productId);
+        if (product) {
+          subtotal += product.price * entry.qty;
+          totalItems += entry.qty;
+        }
+      });
+
+      const freeThreshold = 150000;
+      const deliveryFee = subtotal === 0 ? 0 : subtotal >= freeThreshold ? 0 : 15000;
+      const discount = state.promoApplied && subtotal > 0 ? Math.round(subtotal * 0.20) : 0;
+      const total = Math.max(0, subtotal + deliveryFee - discount);
+
+      return { subtotal, totalItems, deliveryFee, discount, total, freeThreshold };
+    }
+
+    function updateCartUI(animateBadge = false) {
+      const { subtotal, totalItems, deliveryFee, discount, total, freeThreshold } = calculateCartTotals();
+
+      const badge = document.getElementById('cart-badge');
+      badge.textContent = totalItems;
+      if (animateBadge) {
+        badge.classList.remove('badge-pop');
+        void badge.offsetWidth;
+        badge.classList.add('badge-pop');
+      }
+
+      document.getElementById('drawer-item-count').textContent = `${totalItems} ta`;
+
+      const pct = Math.min(100, (subtotal / freeThreshold) * 100);
+      document.getElementById('free-delivery-bar').style.width = `${pct}%`;
+      const msgEl = document.getElementById('free-delivery-msg');
+      if (subtotal >= freeThreshold) {
+        msgEl.innerHTML = `🎉 <span class="text-[#477A55]">BEPUL yetkazib berish</span> faollashtirildi!`;
+      } else {
+        const remaining = Math.max(0, freeThreshold - subtotal);
+        msgEl.innerHTML = `Bepul yetkazishgacha yana <strong>${formatSom(remaining)}</strong>`;
+      }
+
+      const container = document.getElementById('cart-items-container');
+      const footer = document.getElementById('cart-footer');
+
+      if (state.cart.length === 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
+            <div class="w-20 h-20 rounded-full bg-[#FFF8F0] dark:bg-[#222225] text-[#F05A28] flex items-center justify-center text-3xl">
+              🛍️
+            </div>
+            <h4 class="font-display text-xl font-bold">Savatingiz Bo‘sh</h4>
+            <p class="text-xs text-gray-500 max-w-xs leading-relaxed">
+              Milliy osh, shashlik, burger, pitsa yoki sushi taomlaridan tanlab buyurtma bering.
+            </p>
+            <button type="button" onclick="closeCartDrawer(); document.getElementById('menu').scrollIntoView({behavior:'smooth'});"
+              class="px-6 py-3 rounded-2xl bg-[#F05A28] text-white font-bold text-xs shadow-glow">
+              Menyuni Ko‘rish
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      container.innerHTML = state.cart.map((entry, idx) => {
+        const p = PRODUCTS.find(prod => prod.id === entry.productId);
+        if (!p) return '';
+        return `
+          <div class="flex gap-3.5 p-3.5 rounded-2xl bg-[#FFF8F0]/60 dark:bg-[#222225] border border-black/5 dark:border-white/10">
+            <img src="${p.img}" alt="${p.name}" class="foodgo-img w-16 h-16 rounded-xl object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h5 class="font-bold text-xs sm:text-sm truncate">${p.name}</h5>
+                <button type="button" onclick="removeCartItem(${idx})" aria-label="Mahsulotni o‘chirish"
+                  class="text-gray-400 hover:text-red-500 text-xs font-bold">✕</button>
+              </div>
+              ${entry.note ? `<p class="text-[11px] text-[#477A55] truncate mt-0.5">Izoh: ${entry.note}</p>` : ''}
+              <div class="flex items-center justify-between mt-2.5">
+                <span class="font-extrabold text-sm text-[#F05A28]">${formatSom(p.price * entry.qty)}</span>
+                <div class="flex items-center gap-2 bg-white dark:bg-[#18181B] rounded-xl px-2 py-1 border border-black/5 dark:border-white/10">
+                  <button type="button" onclick="updateCartQty(${idx}, -1)" class="w-5 h-5 font-extrabold text-xs hover:text-[#F05A28]">−</button>
+                  <span class="text-xs font-extrabold w-4 text-center">${entry.qty}</span>
+                  <button type="button" onclick="updateCartQty(${idx}, 1)" class="w-5 h-5 font-extrabold text-xs hover:text-[#F05A28]">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      applyImageFallbacks(container);
+
+      document.getElementById('cart-subtotal').textContent = formatSom(subtotal);
+      document.getElementById('cart-delivery').textContent = deliveryFee === 0 ? 'BEPUL' : formatSom(deliveryFee);
+
+      const discRow = document.getElementById('cart-discount-row');
+      if (discount > 0) {
+        discRow.classList.remove('hidden');
+        document.getElementById('cart-discount').textContent = `-${formatSom(discount)}`;
+      } else {
+        discRow.classList.add('hidden');
+      }
+
+      document.getElementById('cart-total').textContent = formatSom(total);
+    }
+
+    function openCartDrawer() {
+      const backdrop = document.getElementById('cart-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        drawer.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeCartDrawer() {
+      const backdrop = document.getElementById('cart-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      backdrop.classList.add('opacity-0');
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => backdrop.classList.add('hidden'), 300);
+    }
+
+    function applyPromoFromOffer(code) {
+      state.promoApplied = true;
+      saveState();
+      updateCartUI(false);
+      openCartDrawer();
+      showToast(`${code} promokodi qo‘llandi (20% chegirma)!`);
+    }
+
+    function claimComboOffer(productIds) {
+      productIds.forEach(id => addToCart(id, 1, 'Aksiya seti'));
+      openCartDrawer();
+    }
+
+    // Checkout Oqimi
+    function openCheckoutModal() {
+      if (state.cart.length === 0) {
+        showToast('Savatingiz bo‘sh!', 'error');
+        return;
+      }
+      closeCartDrawer();
+      document.getElementById('checkout-form').classList.remove('hidden');
+      document.getElementById('order-confirmation-screen').classList.add('hidden');
+
+      document.getElementById('chk-name').value = state.user.name || '';
+      document.getElementById('chk-phone').value = state.user.phone || '';
+      const defaultAddr = state.user.addresses.find(a => a.isDefault) || state.user.addresses[0];
+      document.getElementById('chk-address').value = defaultAddr ? defaultAddr.street : '';
+
+      renderCheckoutSummary();
+      openModal('checkout-modal');
+    }
+
+    function renderCheckoutSummary() {
+      const { subtotal, deliveryFee, discount, total } = calculateCartTotals();
+      const speed = document.querySelector('input[name="deliverySpeed"]:checked')?.value || 'standard';
+      const priorityExtra = speed === 'priority' ? 10000 : 0;
+      const finalDelivery = deliveryFee + priorityExtra;
+      const finalTotal = total + priorityExtra;
+
+      document.getElementById('checkout-summary-items').innerHTML = state.cart.map(entry => {
+        const p = PRODUCTS.find(prod => prod.id === entry.productId);
+        return `
+          <div class="flex justify-between items-center">
+            <span class="truncate pr-2">${entry.qty}× ${p.name}</span>
+            <span class="font-bold shrink-0">${formatSom(p.price * entry.qty)}</span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('chk-subtotal').textContent = formatSom(subtotal);
+      document.getElementById('chk-delivery').textContent = finalDelivery === 0 ? 'BEPUL' : formatSom(finalDelivery);
+
+      const discRow = document.getElementById('chk-discount-row');
+      if (discount > 0) {
+        discRow.classList.remove('hidden');
+        document.getElementById('chk-discount').textContent = `-${formatSom(discount)}`;
+      } else {
+        discRow.classList.add('hidden');
+      }
+
+      document.getElementById('chk-total').textContent = formatSom(finalTotal);
+    }
+
+    function togglePaymentFields() {
+      const method = document.querySelector('input[name="paymentMethod"]:checked')?.value;
+      document.getElementById('demo-card-box').classList.toggle('hidden', method !== 'card');
+    }
+
+    document.getElementById('checkout-form').addEventListener('change', (e) => {
+      if (e.target.name === 'deliverySpeed') renderCheckoutSummary();
+    });
+
+    document.getElementById('checkout-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('chk-name').value.trim();
+      const phone = document.getElementById('chk-phone').value.trim();
+      const address = document.getElementById('chk-address').value.trim();
+      const method = document.querySelector('input[name="paymentMethod"]:checked')?.value;
+
+      if (!name || !phone || !address) {
+        showToast('Iltimos, barcha majburiy maydonlarni to‘ldiring.', 'error');
+        return;
+      }
+
+      if (method === 'card') {
+        const digitsOnly = document.getElementById('chk-card-num').value.replace(/\D/g, '');
+        if (digitsOnly.length < 12) {
+          showToast('Demo karta raqamini kiriting (kamida 12 raqam).', 'error');
+          return;
+        }
+      }
+
+      const { total } = calculateCartTotals();
+      const speed = document.querySelector('input[name="deliverySpeed"]:checked')?.value || 'standard';
+      const grandTotal = total + (speed === 'priority' ? 10000 : 0);
+      const orderId = 'FG-' + Math.floor(1000 + Math.random() * 9000);
+
+      const itemSummaries = state.cart.map(entry => {
+        const p = PRODUCTS.find(prod => prod.id === entry.productId);
+        return `${p.name} (x${entry.qty})`;
+      });
+
+      state.user.orders.unshift({
+        id: orderId,
+        date: 'Bugun',
+        items: itemSummaries,
+        total: grandTotal,
+        status: 'Tayyorlanmoqda'
+      });
+
+      state.cart = [];
+      saveState();
+      updateCartUI(false);
+
+      document.getElementById('conf-order-id').textContent = `#${orderId}`;
+      document.getElementById('conf-customer-name').textContent = name;
+      document.getElementById('checkout-form').classList.add('hidden');
+      document.getElementById('order-confirmation-screen').classList.remove('hidden');
+      showToast(`#${orderId} buyurtma qabul qilindi!`);
+    });
+
+    // Sevimlilar va Batafsil Modallar
+    function toggleFavorite(type, id) {
+      const list = state.favorites[type];
+      const idx = list.indexOf(id);
+      if (idx > -1) {
+        list.splice(idx, 1);
+        showToast('Sevimlilardan olib tashlandi', 'info');
+      } else {
+        list.push(id);
+        showToast('Sevimlilarga qo‘shildi ♥');
+      }
+      saveState();
+      renderRestaurants();
+      renderMenu();
+      if (!document.getElementById('profile-modal').classList.contains('hidden')) {
+        renderProfileTab(state.activeProfileTab);
+      }
+    }
+
+    function openProductModal(productId) {
+      const p = PRODUCTS.find(item => item.id === productId);
+      if (!p) return;
+      const isFav = state.favorites.products.includes(p.id);
+
+      const card = document.getElementById('detail-modal-card');
+      card.innerHTML = `
+        <div class="relative h-64 sm:h-72 overflow-hidden bg-[#FFF8F0] dark:bg-[#28282C]">
+          <img src="${p.img}" alt="${p.name}" class="foodgo-img w-full h-full object-cover" />
+          <button type="button" onclick="closeModal('detail-modal')"
+            class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/95 text-[#242424] font-bold shadow-lg hover:bg-[#F05A28] hover:text-white transition-colors">
+            ✕
+          </button>
+          ${p.discount ? `<span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#F05A28] text-white text-xs font-extrabold">${p.discount}</span>` : ''}
+        </div>
+        <div class="p-6 sm:p-8 space-y-5">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#477A55]">${p.category} • ${p.restaurant}</span>
+              <h3 class="font-display text-2xl sm:text-3xl font-extrabold mt-1">${p.name}</h3>
+            </div>
+            <button type="button" onclick="toggleFavorite('products', ${p.id}); openProductModal(${p.id});"
+              class="w-10 h-10 rounded-full bg-[#FFF8F0] dark:bg-[#28282C] flex items-center justify-center text-lg ${isFav ? 'text-[#F05A28]' : 'text-gray-400'}">
+              ${isFav ? '♥' : '♡'}
+            </button>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs font-bold text-gray-500 dark:text-gray-400">
+            <span class="text-amber-500">★ ${p.rating} Reyting</span>
+            <span>•</span>
+            <span>⏱ Tayyorlanishi: ${p.prepTime}</span>
+            <span>•</span>
+            <span class="text-[#477A55]">Yangi tayyorlanadi</span>
+          </div>
+
+          <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">${p.desc}</p>
+
+          <div>
+            <label class="block text-xs font-bold mb-1.5">Oshpaz uchun maxsus izoh (ixtiyoriy)</label>
+            <input id="modal-dish-note" type="text" placeholder="Masalan: ko‘kat kamroq, qo‘shimcha sous..."
+              class="w-full px-4 py-2.5 rounded-xl bg-[#F3F3F3] dark:bg-[#26262A] text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#F05A28]" />
+          </div>
+
+          <div class="pt-4 border-t border-black/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3 bg-[#F3F3F3] dark:bg-[#26262A] px-3 py-2 rounded-2xl">
+              <button type="button" onclick="adjustModalQty(-1)" class="w-7 h-7 font-extrabold hover:text-[#F05A28]">−</button>
+              <span id="modal-dish-qty" class="font-extrabold text-sm w-5 text-center">1</span>
+              <button type="button" onclick="adjustModalQty(1)" class="w-7 h-7 font-extrabold hover:text-[#F05A28]">+</button>
+            </div>
+
+            <button type="button" onclick="confirmAddFromModal(${p.id})"
+              class="flex-1 sm:flex-initial px-7 py-3.5 rounded-2xl bg-[#F05A28] hover:bg-[#D94919] text-white font-extrabold text-sm shadow-glow transition-all">
+              Savatga Qo‘shish — ${formatSom(p.price)}
+            </button>
+          </div>
+        </div>
+      `;
+      applyImageFallbacks(card);
+      openModal('detail-modal');
+    }
+
+    function adjustModalQty(delta) {
+      const el = document.getElementById('modal-dish-qty');
+      if (!el) return;
+      el.textContent = String(Math.max(1, parseInt(el.textContent, 10) + delta));
+    }
+
+    function confirmAddFromModal(productId) {
+      const qty = parseInt(document.getElementById('modal-dish-qty')?.textContent || '1', 10);
+      const note = document.getElementById('modal-dish-note')?.value.trim() || '';
+      addToCart(productId, qty, note);
+      closeModal('detail-modal');
+    }
+
+    function openRestaurantModal(restaurantId) {
+      const r = RESTAURANTS.find(item => item.id === restaurantId);
+      if (!r) return;
+      const dishes = PRODUCTS.filter(p => r.menuIds.includes(p.id));
+
+      const card = document.getElementById('detail-modal-card');
+      card.innerHTML = `
+        <div class="relative h-56 overflow-hidden bg-[#FFF8F0] dark:bg-[#28282C]">
+          <img src="${r.img}" alt="${r.name}" class="foodgo-img w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+          <button type="button" onclick="closeModal('detail-modal')"
+            class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/95 text-[#242424] font-bold shadow-lg hover:bg-[#F05A28] hover:text-white transition-colors">
+            ✕
+          </button>
+          <div class="absolute bottom-4 left-6 right-6 text-white">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${r.isOpen ? 'bg-[#477A55]' : 'bg-gray-700'}">
+              ${r.isOpen ? 'Ochiq' : 'Yopiq'}
+            </span>
+            <h3 class="font-display text-2xl font-extrabold mt-1">${r.name}</h3>
+            <p class="text-xs text-white/85">${r.category} • ★ ${r.rating} (${r.reviews} sharh) • ⏱ ${r.deliveryTime}</p>
+          </div>
+        </div>
+        <div class="p-6 space-y-4 max-h-[60vh] overflow-y-auto">
+          <p class="text-xs text-gray-500 dark:text-gray-400">${r.tagline}</p>
+          <h4 class="font-bold text-xs uppercase tracking-wider text-[#F05A28]">Restoran Menyusi</h4>
+          <div class="space-y-3">
+            ${dishes.map(d => `
+              <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#FFF8F0]/70 dark:bg-[#252529]">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="${d.img}" alt="${d.name}" class="foodgo-img w-14 h-14 rounded-xl object-cover shrink-0" />
+                  <div class="min-w-0">
+                    <h5 class="font-bold text-sm truncate">${d.name}</h5>
+                    <p class="text-xs text-gray-500 truncate">${d.desc}</p>
+                    <span class="text-xs font-extrabold text-[#F05A28]">${formatSom(d.price)}</span>
+                  </div>
+                </div>
+                <button type="button" onclick="addToCart(${d.id}, 1)"
+                  class="px-3.5 py-2 rounded-xl bg-[#242424] dark:bg-white text-white dark:text-[#242424] hover:bg-[#F05A28] dark:hover:bg-[#F05A28] dark:hover:text-white text-xs font-bold shrink-0 transition-colors">
+                  + Savatga
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      applyImageFallbacks(card);
+      openModal('detail-modal');
+    }
+
+    // Shaxsiy Kabinet
+    function openProfileModal(tab = 'info') {
+      state.activeProfileTab = tab;
+      updateUserHeaderUI();
+      renderProfileTab(tab);
+      openModal('profile-modal');
+    }
+
+    function updateUserHeaderUI() {
+      const fullName = state.user.name || 'Azizbek Karimov';
+      document.getElementById('nav-user-name').textContent = fullName.split(' ')[0];
+      document.getElementById('profile-avatar-letter').textContent = fullName.charAt(0).toUpperCase();
+      document.getElementById('profile-header-name').textContent = fullName;
+      document.getElementById('profile-header-email').textContent = `${state.user.email} • Doimiy mijoz`;
+    }
+
+    function renderProfileTab(tab) {
+      state.activeProfileTab = tab;
+      document.querySelectorAll('.profile-tab-btn').forEach(btn => {
+        const active = btn.dataset.profileTab === tab;
+        btn.className = `profile-tab-btn px-4 py-2.5 text-xs font-extrabold border-b-2 transition-colors whitespace-nowrap ${
+          active ? 'border-[#F05A28] text-[#F05A28]' : 'border-transparent text-gray-500 hover:text-[#242424] dark:hover:text-white'
+        }`;
+      });
+
+      const body = document.getElementById('profile-tab-content');
+
+      if (tab === 'info') {
+        body.innerHTML = `
+          <form id="profile-info-form" class="space-y-4 max-w-lg">
+            <div>
+              <label class="block text-xs font-bold mb-1">To‘liq ism-sharif</label>
+              <input id="prof-name" type="text" required value="${state.user.name}"
+                class="w-full px-4 py-2.5 rounded-xl bg-[#F3F3F3] dark:bg-[#26262A] text-sm font-medium" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Elektron pochta</label>
+              <input id="prof-email" type="email" required value="${state.user.email}"
+                class="w-full px-4 py-2.5 rounded-xl bg-[#F3F3F3] dark:bg-[#26262A] text-sm font-medium" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Telefon raqam</label>
+              <input id="prof-phone" type="tel" required value="${state.user.phone}"
+                class="w-full px-4 py-2.5 rounded-xl bg-[#F3F3F3] dark:bg-[#26262A] text-sm font-medium" />
+            </div>
+            <button type="submit" class="px-6 py-3 rounded-2xl bg-[#F05A28] text-white font-bold text-xs shadow-glow">
+              O‘zgarishlarni Saqlash
+            </button>
+          </form>
+        `;
+        document.getElementById('profile-info-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.user.name = document.getElementById('prof-name').value.trim();
+          state.user.email = document.getElementById('prof-email').value.trim();
+          state.user.phone = document.getElementById('prof-phone').value.trim();
+          saveState();
+          updateUserHeaderUI();
+          showToast('Shaxsiy ma’lumotlar yangilandi!');
+        });
+      } else if (tab === 'addresses') {
+        body.innerHTML = `
+          <div class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${state.user.addresses.map(addr => `
+                <div class="p-4 rounded-2xl border-2 ${addr.isDefault ? 'border-[#F05A28] bg-[#FFF8F0]/60 dark:bg-[#28221F]' : 'border-black/10 dark:border-white/10'} flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <span class="font-extrabold text-sm">${addr.label}</span>
+                      ${addr.isDefault ? '<span class="px-2 py-0.5 rounded-full bg-[#F05A28] text-white text-[10px] font-bold">Asosiy</span>' : ''}
+                    </div>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1.5">${addr.street}</p>
+                  </div>
+                  <div class="flex items-center gap-3 mt-4 pt-2 border-t border-black/5 dark:border-white/10 text-xs font-bold">
+                    ${!addr.isDefault ? `<button type="button" onclick="setDefaultAddress('${addr.id}')" class="text-[#477A55] hover:underline">Asosiy qilish</button>` : ''}
+                    <button type="button" onclick="removeAddress('${addr.id}')" class="text-red-500 hover:underline">O‘chirish</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <form id="add-address-form" class="p-4 rounded-2xl bg-[#F3F3F3] dark:bg-[#252529] flex flex-col sm:flex-row gap-3">
+              <input id="new-addr-label" type="text" required placeholder="Nomi (masalan: Dala hovli)" class="sm:w-40 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1C1C1F] text-xs font-bold" />
+              <input id="new-addr-street" type="text" required placeholder="Ko‘cha, uy va mo‘ljal" class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#1C1C1F] text-xs font-medium" />
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#242424] dark:bg-white text-white dark:text-[#242424] font-bold text-xs">
+                + Manzil Qo‘shish
+              </button>
+            </form>
+          </div>
+        `;
+        document.getElementById('add-address-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const label = document.getElementById('new-addr-label').value.trim();
+          const street = document.getElementById('new-addr-street').value.trim();
+          state.user.addresses.push({ id: 'addr_' + Date.now(), label, street, isDefault: state.user.addresses.length === 0 });
+          saveState();
+          renderProfileTab('addresses');
+          showToast('Yangi manzil qo‘shildi');
+        });
+      } else if (tab === 'orders') {
+        body.innerHTML = `
+          <div class="space-y-4">
+            ${state.user.orders.map(o => `
+              <div class="p-4 rounded-2xl bg-[#FFF8F0]/60 dark:bg-[#252529] border border-black/5 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div class="flex items-center gap-2.5">
+                    <span class="font-extrabold text-sm">#${o.id}</span>
+                    <span class="text-xs text-gray-500">${o.date}</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#477A55]/15 text-[#477A55] text-[10px] font-extrabold">${o.status}</span>
+                  </div>
+                  <p class="text-xs text-gray-600 dark:text-gray-300 mt-1.5">${o.items.join(' • ')}</p>
+                </div>
+                <div class="text-left sm:text-right shrink-0">
+                  <span class="text-base font-extrabold text-[#F05A28]">${formatSom(o.total)}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (tab === 'favorites') {
+        const favProducts = PRODUCTS.filter(p => state.favorites.products.includes(p.id));
+        if (favProducts.length === 0) {
+          body.innerHTML = `<p class="text-sm text-gray-500 py-8 text-center">Sevimli taomlar hali qo‘shilmagan. Taom kartasidagi ♥ belgisini bosing.</p>`;
+          return;
+        }
+        body.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${favProducts.map(p => `
+              <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#FFF8F0]/70 dark:bg-[#252529]">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="${p.img}" alt="${p.name}" class="foodgo-img w-14 h-14 rounded-xl object-cover" />
+                  <div class="min-w-0">
+                    <h5 class="font-bold text-xs sm:text-sm truncate">${p.name}</h5>
+                    <span class="text-xs font-extrabold text-[#F05A28]">${formatSom(p.price)}</span>
+                  </div>
+                </div>
+                <button type="button" onclick="addToCart(${p.id}, 1)" class="px-3 py-2 rounded-xl bg-[#F05A28] text-white text-xs font-bold shrink-0">
+                  + Savatga
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        applyImageFallbacks(body);
+      } else if (tab === 'settings') {
+        body.innerHTML = `
+          <div class="space-y-4 max-w-lg">
+            <div class="p-4 rounded-2xl bg-[#F3F3F3] dark:bg-[#252529] flex items-center justify-between gap-3">
+              <div>
+                <p class="font-bold text-sm">Tungi / Kunduzgi Rejim</p>
+                <p class="text-xs text-gray-500">Interfeys ko‘rinishini o‘zgartirish</p>
+              </div>
+              <button type="button" onclick="toggleTheme()" class="px-4 py-2 rounded-xl bg-[#242424] dark:bg-white text-white dark:text-[#242424] text-xs font-bold shrink-0">
+                Rejimni Almashtirish
+              </button>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#F3F3F3] dark:bg-[#252529] flex items-center justify-between gap-3">
+              <div>
+                <p class="font-bold text-sm">Demo Ma’lumotlarni Tiklash</p>
+                <p class="text-xs text-gray-500">LocalStorage dagi savat, manzillar va tarixni boshlang‘ich holatga qaytarish</p>
+              </div>
+              <button type="button" onclick="resetDemoData()" class="px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold shrink-0">
+                Tiklash
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function setDefaultAddress(id) {
+      state.user.addresses.forEach(a => (a.isDefault = a.id === id));
+      saveState();
+      renderProfileTab('addresses');
+      showToast('Asosiy manzil o‘zgartirildi');
+    }
+
+    function removeAddress(id) {
+      state.user.addresses = state.user.addresses.filter(a => a.id !== id);
+      saveState();
+      renderProfileTab('addresses');
+      showToast('Manzil o‘chirildi', 'info');
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEYS.CART);
+      localStorage.removeItem(STORAGE_KEYS.FAVORITES);
+      localStorage.removeItem(STORAGE_KEYS.USER);
+      localStorage.removeItem(STORAGE_KEYS.PROMO);
+      location.reload();
+    }
+
+    // Modallar, Taymer va Scroll Reveal
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function startCountdownTimer() {
+      let totalSeconds = 8 * 3600 + 42 * 60 + 19;
+      setInterval(() => {
+        if (totalSeconds <= 0) totalSeconds = 12 * 3600;
+        totalSeconds--;
+        document.getElementById('cd-hours').textContent = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(totalSeconds % 60).padStart(2, '0');
+      }, 1000);
+    }
+
+    function initScrollReveal() {
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      applyImageFallbacks(document);
+      updateUserHeaderUI();
+      renderCategories();
+      renderRestaurants();
+      renderMenuFilterPills();
+      renderMenu();
+      updateCartUI(false);
+      startCountdownTimer();
+      initScrollReveal();
+
+      document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      const navSearchBtn = document.getElementById('nav-search-btn');
+      const globalSearchBar = document.getElementById('global-search-bar');
+      const globalSearchInput = document.getElementById('global-search-input');
+
+      navSearchBtn.addEventListener('click', () => {
+        globalSearchBar.classList.toggle('hidden');
+        if (!globalSearchBar.classList.contains('hidden')) globalSearchInput.focus();
+      });
+
+      globalSearchInput.addEventListener('input', (e) => {
+        const val = e.target.value;
+        state.menuSearch = val;
+        state.restaurantSearch = val;
+        document.getElementById('menu-search').value = val;
+        document.getElementById('restaurant-search').value = val;
+        renderMenu();
+        renderRestaurants();
+      });
+
+      document.getElementById('global-search-clear').addEventListener('click', () => {
+        globalSearchInput.value = '';
+        state.menuSearch = '';
+        state.restaurantSearch = '';
+        document.getElementById('menu-search').value = '';
+        document.getElementById('restaurant-search').value = '';
+        renderMenu();
+        renderRestaurants();
+      });
+
+      document.getElementById('hero-location-select').addEventListener('change', (e) => {
+        showToast(`Yetkazish hududi: ${e.target.value}`, 'info');
+      });
+
+      document.getElementById('hero-search-btn').addEventListener('click', () => {
+        const val = document.getElementById('hero-search-input').value.trim();
+        state.menuSearch = val;
+        document.getElementById('menu-search').value = val;
+        renderMenu();
+        document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.getElementById('hero-search-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') document.getElementById('hero-search-btn').click();
+      });
+
+      document.getElementById('restaurant-search').addEventListener('input', (e) => {
+        state.restaurantSearch = e.target.value;
+        renderRestaurants();
+      });
+      document.getElementById('restaurant-filter').addEventListener('change', (e) => {
+        state.restaurantFilter = e.target.value;
+        renderRestaurants();
+      });
+
+      document.getElementById('menu-search').addEventListener('input', (e) => {
+        state.menuSearch = e.target.value;
+        renderMenu();
+      });
+      document.getElementById('menu-sort').addEventListener('change', (e) => {
+        state.menuSort = e.target.value;
+        renderMenu();
+      });
+      document.getElementById('menu-reset-btn').addEventListener('click', resetMenuFilters);
+
+      document.getElementById('cart-open-btn').addEventListener('click', openCartDrawer);
+      document.getElementById('cart-close-btn').addEventListener('click', closeCartDrawer);
+      document.getElementById('cart-backdrop').addEventListener('click', closeCartDrawer);
+
+      document.getElementById('cart-promo-apply').addEventListener('click', () => {
+        const code = document.getElementById('cart-promo-input').value.trim().toUpperCase();
+        if (code === 'FOODGO20') {
+          state.promoApplied = true;
+          saveState();
+          updateCartUI(false);
+          showToast('FOODGO20 promokodi qo‘llandi — 20% chegirma!');
+        } else {
+          showToast('Noto‘g‘ri kod. FOODGO20 kodini sinab ko‘ring!', 'error');
+        }
+      });
+
+      document.getElementById('proceed-checkout-btn').addEventListener('click', openCheckoutModal);
+
+      document.getElementById('profile-open-btn').addEventListener('click', () => openProfileModal('info'));
+      document.querySelectorAll('.profile-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => renderProfileTab(btn.dataset.profileTab));
+      });
+
+      document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.target.reset();
+        showToast('Xabaringiz yuborildi! Tez orada bog‘lanamiz.');
+      });
+
+      document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.target.reset();
+        showToast('Obuna bo‘ldingiz! Maxsus takliflar yuboriladi.');
+      });
+
+      ['checkout-modal', 'profile-modal', 'detail-modal'].forEach(modalId => {
+        document.getElementById(modalId).addEventListener('click', (e) => {
+          if (e.target.id === modalId) closeModal(modalId);
+        });
+      });
+
+      const backToTopBtn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 450) {
+          backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+        } else {
+          backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+        }
+      });
+      backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    });
+  </script>
+</body>
+</html>
